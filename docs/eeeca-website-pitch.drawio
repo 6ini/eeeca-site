@@ -1,0 +1,315 @@
+<mxfile host="app.diagrams.net" agent="Antigravity" version="24.7.17">
+  <diagram id="eeeca-overview" name="1. Website Overview &amp; Pitch">
+    <mxGraphModel dx="1480" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="960" background="#F7F7F5" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TOP PITCH HEADER -->
+        <mxCell id="hdr_bg" value="&lt;div style=&quot;text-align:left;padding:4px 8px;&quot;&gt;&lt;span style=&quot;font-size:20px;font-weight:700;letter-spacing:2px;color:#F7F7F5;&quot;&gt;EEECA.ORG — WEBSITE REDESIGN &amp;amp; ARCHITECTURE PITCH&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#C8C8C0;letter-spacing:0.6px;&quot;&gt;Ebenezer Ethiopian Evangelical Church Atlanta · Minimal 3-Page Design · Built for Ages 30–80 · Live at eeeca.biniyamrun.workers.dev&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0A0A0A;strokeColor=#0A0A0A;fontFamily=Helvetica;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=18;" vertex="1" parent="1">
+          <mxGeometry x="40" y="28" width="1400" height="76" as="geometry" />
+        </mxCell>
+
+        <!-- LAYER 1: FIXED 2-ROW NAVIGATION BAR -->
+        <mxCell id="nav_group" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A0A0A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="128" width="1400" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="nav_lbl" value="FIXED 2-ROW NAVIGATION BAR (ALWAYS AT TOP — NEVER MOVES WHEN SCROLLING OR ZOOMING)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#585852;letterSpacing=1;" vertex="1" parent="1">
+          <mxGeometry x="56" y="134" width="760" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="nav_row1_brand" value="&lt;b&gt;[EEECA EMBLEM]&amp;nbsp;&amp;nbsp;E E E C A&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F5;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=13;fontColor=#0A0A0A;align=left;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="56" y="156" width="270" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="nav_row1_opts" value="&lt;b&gt;ROW 1 OPTIONS:&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;አማርኛ / EN (Bilingual)&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;A (5-Step Zoom + Bold)&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;◐ Light / Dark&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;&lt;b&gt;GIVE&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F5;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=12;fontColor=#0A0A0A;align=right;spacingRight=14;" vertex="1" parent="1">
+          <mxGeometry x="690" y="156" width="734" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="nav_row2_pages" value="&lt;b&gt;ROW 2 — ONLY 3 MAIN PAGES:&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;u&gt;&lt;b&gt;01 SUNDAY&lt;/b&gt;&lt;/u&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;02 WATCH&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;b&gt;03 CHURCH&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFEFE9;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=12;fontColor=#0A0A0A;align=center;" vertex="1" parent="1">
+          <mxGeometry x="56" y="198" width="1368" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- LAYER 2: 3 MAIN PAGES + GLOBAL OVERLAYS -->
+        <!-- PAGE 01: SUNDAY -->
+        <mxCell id="col1" value="&lt;div style=&quot;text-align:left;&quot;&gt;&lt;div style=&quot;font-size:11px;font-weight:700;color:#585852;letter-spacing:1px;&quot;&gt;PAGE 01 · HOME&lt;/div&gt;&lt;div style=&quot;font-size:17px;font-weight:700;color:#0A0A0A;margin-top:2px;margin-bottom:10px;&quot;&gt;SUNDAY&lt;/div&gt;&lt;div style=&quot;font-size:12px;color:#0A0A0A;line-height:1.55;&quot;&gt;&lt;b&gt;• Latest Sunday Video Hero&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Plays right on the page (no new tabs)&lt;br&gt;&amp;nbsp;&amp;nbsp;Auto PART 1 / PART 2 switch + description&lt;br&gt;&lt;br&gt;&lt;b&gt;• Accurate Atlanta Date &amp;amp; Countdown&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Auto EST/EDT · Sundays 10:30 AM – 1:00 PM&lt;br&gt;&amp;nbsp;&amp;nbsp;Shows TODAY / TOMORROW / NEXT SUNDAY&lt;br&gt;&lt;br&gt;&lt;b&gt;• 3 Simple One-Tap Actions&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Plan a Visit · Prayer Request · Give Online&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A0A0A;strokeWidth=1.5;fontFamily=Helvetica;align=left;verticalAlign=top;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="40" y="294" width="332" height="304" as="geometry" />
+        </mxCell>
+
+        <!-- PAGE 02: WATCH -->
+        <mxCell id="col2" value="&lt;div style=&quot;text-align:left;&quot;&gt;&lt;div style=&quot;font-size:11px;font-weight:700;color:#585852;letter-spacing:1px;&quot;&gt;PAGE 02 · ARCHIVE&lt;/div&gt;&lt;div style=&quot;font-size:17px;font-weight:700;color:#0A0A0A;margin-top:2px;margin-bottom:10px;&quot;&gt;WATCH&lt;/div&gt;&lt;div style=&quot;font-size:12px;color:#0A0A0A;line-height:1.55;&quot;&gt;&lt;b&gt;• Live @EEEC_ATLANTA Sync&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;New sermons appear automatically&lt;br&gt;&amp;nbsp;&amp;nbsp;Title + Description date parsing (exact day)&lt;br&gt;&lt;br&gt;&lt;b&gt;• Lag-Free Editorial Grid&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;1-Tap filters: ALL · SUNDAY · WORSHIP · CONF.&lt;br&gt;&amp;nbsp;&amp;nbsp;Fast lazy thumbnails (zero iframe lag)&lt;br&gt;&lt;br&gt;&lt;b&gt;• Click-to-Focus Video Player&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Clean full-screen overlay + PREV / NEXT&lt;br&gt;&amp;nbsp;&amp;nbsp;1-Tap SHARE button to text family&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A0A0A;strokeWidth=1.5;fontFamily=Helvetica;align=left;verticalAlign=top;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="396" y="294" width="332" height="304" as="geometry" />
+        </mxCell>
+
+        <!-- PAGE 03: CHURCH -->
+        <mxCell id="col3" value="&lt;div style=&quot;text-align:left;&quot;&gt;&lt;div style=&quot;font-size:11px;font-weight:700;color:#585852;letter-spacing:1px;&quot;&gt;PAGE 03 · IDENTITY &amp;amp; INFO&lt;/div&gt;&lt;div style=&quot;font-size:17px;font-weight:700;color:#0A0A0A;margin-top:2px;margin-bottom:10px;&quot;&gt;CHURCH&lt;/div&gt;&lt;div style=&quot;font-size:12px;color:#0A0A0A;line-height:1.55;&quot;&gt;&lt;b&gt;• ABOUT&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Official EEECA Emblem · 1 Samuel 7:12&lt;br&gt;&amp;nbsp;&amp;nbsp;Mission, Vision &amp;amp; 10 Core Beliefs (+ / −)&lt;br&gt;&lt;br&gt;&lt;b&gt;• SERVE &amp;amp; FAQ&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Ministry directory with 1-tap sign-up&lt;br&gt;&amp;nbsp;&amp;nbsp;Clear visitor FAQs (parking, kids, Youth)&lt;br&gt;&lt;br&gt;&lt;b&gt;• CONTACT&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;4528 Rockbridge Rd SW, Stone Mountain, GA&lt;br&gt;&amp;nbsp;&amp;nbsp;Google Maps · info@eeeca.org · Youth Sat&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A0A0A;strokeWidth=1.5;fontFamily=Helvetica;align=left;verticalAlign=top;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="752" y="294" width="332" height="304" as="geometry" />
+        </mxCell>
+
+        <!-- GLOBAL OVERLAYS: GIVE & DRAWERS -->
+        <mxCell id="col4" value="&lt;div style=&quot;text-align:left;&quot;&gt;&lt;div style=&quot;font-size:11px;font-weight:700;color:#585852;letter-spacing:1px;&quot;&gt;GLOBAL OVERLAYS (ANY PAGE)&lt;/div&gt;&lt;div style=&quot;font-size:17px;font-weight:700;color:#0A0A0A;margin-top:2px;margin-bottom:10px;&quot;&gt;GIVE &amp;amp; QUICK DRAWERS&lt;/div&gt;&lt;div style=&quot;font-size:12px;color:#0A0A0A;line-height:1.55;&quot;&gt;&lt;b&gt;• 100% On-Site Giving (No External App)&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Left: Stripe Apple Pay · Google Pay · Card&lt;br&gt;&amp;nbsp;&amp;nbsp;Funds: Tithe · Offering · Missions · Building&lt;br&gt;&amp;nbsp;&amp;nbsp;Supports One-Time &amp;amp; Monthly Recurring&lt;br&gt;&lt;br&gt;&lt;b&gt;• Right Side: Zelle (0% Fees)&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Scannable QR Barcode + 3 simple steps&lt;br&gt;&amp;nbsp;&amp;nbsp;1-Tap Copy Zelle email button&lt;br&gt;&lt;br&gt;&lt;b&gt;• Slide-Out Drawers&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Plan a Visit · Prayer Request · Serve Form&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFEFE9;strokeColor=#0A0A0A;strokeWidth=1.5;fontFamily=Helvetica;align=left;verticalAlign=top;spacing=16;" vertex="1" parent="1">
+          <mxGeometry x="1108" y="294" width="332" height="304" as="geometry" />
+        </mxCell>
+
+        <!-- ARROWS: NAV -> PAGES -->
+        <mxCell id="e_nav_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0A0A0A;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.14;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="nav_group" target="col1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_nav_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0A0A0A;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.39;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="nav_group" target="col2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_nav_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0A0A0A;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.64;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="nav_group" target="col3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_nav_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0A0A0A;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.89;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="nav_group" target="col4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- LAYER 3: CLOUD BACKEND & INTEGRATIONS -->
+        <mxCell id="infra1" value="&lt;div style=&quot;text-align:left;&quot;&gt;&lt;span style=&quot;font-size:10px;font-weight:700;color:#585852;letter-spacing:1px;&quot;&gt;EDGE HOSTING &amp;amp; API&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;color:#0A0A0A;&quot;&gt;Cloudflare Workers (worker.js)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11.5px;color:#333330;&quot;&gt;• Serves HTML, Logo &amp;amp; Apple Pay domain file globally&lt;br&gt;• 24-hour Edge Cache API backup (zero downtime)&lt;br&gt;• Ready for custom domain: eeeca.org ($0/mo free tier)&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#585852;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="654" width="444" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="infra2" value="&lt;div style=&quot;text-align:left;&quot;&gt;&lt;span style=&quot;font-size:10px;font-weight:700;color:#585852;letter-spacing:1px;&quot;&gt;AUTOMATIC CONTENT FEED&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;color:#0A0A0A;&quot;&gt;YouTube Channel (@EEEC_ATLANTA)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11.5px;color:#333330;&quot;&gt;• /api/videos fetches RSS + playlist fallback automatically&lt;br&gt;• Fixes UTC post-midnight dates to exact Atlanta service day&lt;br&gt;• Cleans #hashtag spam from video descriptions&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#585852;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="518" y="654" width="444" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="infra3" value="&lt;div style=&quot;text-align:left;&quot;&gt;&lt;span style=&quot;font-size:10px;font-weight:700;color:#585852;letter-spacing:1px;&quot;&gt;PAYMENTS &amp;amp; SECURITY&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;color:#0A0A0A;&quot;&gt;Stripe Express + Zelle QR&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11.5px;color:#333330;&quot;&gt;• /api/create-payment-intent (One-Time &amp;amp; Monthly Subs)&lt;br&gt;• Native iOS Apple Pay &amp;amp; Google Pay verified on domain&lt;br&gt;• Secret keys stored ONLY in Cloudflare Encrypted Secrets&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#585852;strokeWidth=1.2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="996" y="654" width="444" height="122" as="geometry" />
+        </mxCell>
+
+        <!-- ARROWS: PAGES <-> BACKEND -->
+        <mxCell id="e_b1" value="Instant Edge Delivery" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#585852;strokeWidth=1.3;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=10;fontColor=#585852;labelBackgroundColor=#F7F7F5;exitX=0.38;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="infra1" target="col1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b2" value="Live Sermons + Exact Dates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#585852;strokeWidth=1.3;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=10;fontColor=#585852;labelBackgroundColor=#F7F7F5;exitX=0.25;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="infra2" target="col2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b3" value="Apple Pay · Card · Monthly" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#585852;strokeWidth=1.3;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Helvetica;fontSize=10;fontColor=#585852;labelBackgroundColor=#F7F7F5;exitX=0.65;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="infra3" target="col4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- LAYER 4: 4 EXECUTIVE PITCH WINS -->
+        <mxCell id="win1" value="&lt;b style=&quot;font-size:12px;color:#F7F7F5;&quot;&gt;01 · DESIGNED FOR AGES 30–80&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#D4D4CE;&quot;&gt;Only 3 pages, 1-tap Amharic (አማርኛ), and a single A button for Extra-Large Bold text.&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0A0A0A;strokeColor=#0A0A0A;fontFamily=Helvetica;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="810" width="332" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="win2" value="&lt;b style=&quot;font-size:12px;color:#F7F7F5;&quot;&gt;02 · ZERO WEEKLY MAINTENANCE&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#D4D4CE;&quot;&gt;Every Sunday livestream syncs from YouTube automatically with accurate Atlanta dates.&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0A0A0A;strokeColor=#0A0A0A;fontFamily=Helvetica;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=14;" vertex="1" parent="1">
+          <mxGeometry x="396" y="810" width="332" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="win3" value="&lt;b style=&quot;font-size:12px;color:#F7F7F5;&quot;&gt;03 · HIGHER GIVING, LESS FRICTION&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#D4D4CE;&quot;&gt;Donors never leave the website — 1-tap Apple Pay / Google Pay plus 0%-fee Zelle QR.&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0A0A0A;strokeColor=#0A0A0A;fontFamily=Helvetica;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=14;" vertex="1" parent="1">
+          <mxGeometry x="752" y="810" width="332" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="win4" value="&lt;b style=&quot;font-size:12px;color:#F7F7F5;&quot;&gt;04 · $0 HOSTING &amp;amp; 100% OWNERSHIP&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#D4D4CE;&quot;&gt;Zero WordPress bloat or monthly builders — clean code owned by EEECA on Cloudflare.&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0A0A0A;strokeColor=#0A0A0A;fontFamily=Helvetica;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=14;" vertex="1" parent="1">
+          <mxGeometry x="1108" y="810" width="332" height="106" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="eeeca-wireframes" name="2. Page-by-Page Visual Screens">
+    <mxGraphModel dx="1480" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="960" background="#F7F7F5" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TOP BANNER -->
+        <mxCell id="w_hdr" value="&lt;div style=&quot;text-align:left;padding:4px 8px;&quot;&gt;&lt;span style=&quot;font-size:19px;font-weight:700;letter-spacing:2px;color:#F7F7F5;&quot;&gt;EEECA.ORG — VISUAL PAGE-BY-PAGE LAYOUT (YEEZY-INSPIRED MINIMALISM)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#C8C8C0;&quot;&gt;3 Core Pages + On-Site Split Giving Overlay · Identical Calm Aesthetic Across Mobile, Tablet &amp;amp; Desktop&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0A0A0A;strokeColor=#0A0A0A;fontFamily=Helvetica;align=left;verticalAlign=middle;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry x="40" y="28" width="1400" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== SCREEN 1: 01 SUNDAY ==================== -->
+        <mxCell id="s1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A0A0A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="122" width="332" height="668" as="geometry" />
+        </mxCell>
+        <mxCell id="s1_tag" value="SCREEN 01 · SUNDAY (HOME)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#0A0A0A;" vertex="1" parent="s1">
+          <mxGeometry x="16" y="10" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="s1_nav1" value="&lt;b&gt;EEECA&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;አማርኛ · A · ◐ · &lt;b&gt;GIVE&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F5;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=center;" vertex="1" parent="s1">
+          <mxGeometry x="16" y="40" width="300" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s1_nav2" value="&lt;u&gt;&lt;b&gt;SUNDAY&lt;/b&gt;&lt;/u&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;WATCH&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;CHURCH" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=center;" vertex="1" parent="s1">
+          <mxGeometry x="16" y="70" width="300" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="s1_hero" value="&lt;div style=&quot;color:#F7F7F5;&quot;&gt;&lt;span style=&quot;font-size:10px;color:#B8B8B0;&quot;&gt;LATEST SUNDAY SERVICE · SUN · DEC 27, 2026&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;b style=&quot;font-size:15px;&quot;&gt;▶&amp;nbsp;&amp;nbsp;PLAY ON THIS PAGE&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#D4D4CE;&quot;&gt;16:9 YouTube Player · Zero Tab Redirects&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#161614;strokeColor=#0A0A0A;fontFamily=Helvetica;align=center;verticalAlign=middle;" vertex="1" parent="s1">
+          <mxGeometry x="16" y="112" width="300" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="s1_parts" value="&lt;b&gt;[ PART 1 ]&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;[ PART 2 ]&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;Clean Service Description" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFEFE9;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=center;" vertex="1" parent="s1">
+          <mxGeometry x="16" y="294" width="300" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s1_next" value="&lt;span style=&quot;font-size:10px;color:#585852;&quot;&gt;UPCOMING WORSHIP · ATLANTA TIME&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-size:13px;color:#0A0A0A;&quot;&gt;NEXT SUNDAY · 10:30 AM – 1:00 PM&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333330;&quot;&gt;4528 Rockbridge Rd SW · Stone Mountain, GA&lt;br&gt;Live Countdown Timer (Auto EST/EDT)&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F5;strokeColor=#D4D4CE;fontFamily=Helvetica;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="s1">
+          <mxGeometry x="16" y="352" width="300" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="s1_btn1" value="&lt;b&gt;PLAN A VISIT →&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0A0A0A;strokeColor=#0A0A0A;fontFamily=Helvetica;fontSize=11;fontColor=#F7F7F5;align=center;" vertex="1" parent="s1">
+          <mxGeometry x="16" y="464" width="300" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="s1_btn2" value="PRAYER REQUEST →" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A0A0A;fontFamily=Helvetica;fontSize=11;fontColor=#0A0A0A;align=center;" vertex="1" parent="s1">
+          <mxGeometry x="16" y="510" width="300" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="s1_btn3" value="GIVE ONLINE (STRIPE &amp;amp; ZELLE) →" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A0A0A;fontFamily=Helvetica;fontSize=11;fontColor=#0A0A0A;align=center;" vertex="1" parent="s1">
+          <mxGeometry x="16" y="556" width="300" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="s1_foot" value="EEECA · STONE MOUNTAIN, GA · © 2026" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F5;strokeColor=#E5E5DF;fontFamily=Helvetica;fontSize=9.5;fontColor=#585852;align=center;" vertex="1" parent="s1">
+          <mxGeometry x="16" y="614" width="300" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== SCREEN 2: 02 WATCH ==================== -->
+        <mxCell id="s2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A0A0A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="396" y="122" width="332" height="668" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_tag" value="SCREEN 02 · WATCH (ARCHIVE)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#0A0A0A;" vertex="1" parent="s2">
+          <mxGeometry x="16" y="10" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_nav1" value="&lt;b&gt;EEECA&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;አማርኛ · A · ◐ · &lt;b&gt;GIVE&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F5;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=center;" vertex="1" parent="s2">
+          <mxGeometry x="16" y="40" width="300" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_nav2" value="SUNDAY&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;u&gt;&lt;b&gt;WATCH&lt;/b&gt;&lt;/u&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;CHURCH" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=center;" vertex="1" parent="s2">
+          <mxGeometry x="16" y="70" width="300" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_filt" value="&lt;u&gt;&lt;b&gt;ALL (15)&lt;/b&gt;&lt;/u&gt;&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;SUNDAY&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;WORSHIP&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;CONF." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F5;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10;fontColor=#0A0A0A;align=center;" vertex="1" parent="s2">
+          <mxGeometry x="16" y="112" width="300" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_t1" value="&lt;b style=&quot;color:#F7F7F5;&quot;&gt;01&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:9.5px;color:#D4D4CE;&quot;&gt;SUN · DEC 27&lt;br&gt;Christmas Worship&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#222220;strokeColor=#0A0A0A;fontFamily=Helvetica;fontSize=11;align=center;" vertex="1" parent="s2">
+          <mxGeometry x="16" y="158" width="144" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_t2" value="&lt;b style=&quot;color:#F7F7F5;&quot;&gt;02&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:9.5px;color:#D4D4CE;&quot;&gt;FRI · DEC 25&lt;br&gt;Christmas Service&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#222220;strokeColor=#0A0A0A;fontFamily=Helvetica;fontSize=11;align=center;" vertex="1" parent="s2">
+          <mxGeometry x="172" y="158" width="144" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_t3" value="&lt;b style=&quot;color:#F7F7F5;&quot;&gt;03&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:9.5px;color:#D4D4CE;&quot;&gt;SUN · DEC 20&lt;br&gt;Conference Sunday&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#222220;strokeColor=#0A0A0A;fontFamily=Helvetica;fontSize=11;align=center;" vertex="1" parent="s2">
+          <mxGeometry x="16" y="262" width="144" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_t4" value="&lt;b style=&quot;color:#F7F7F5;&quot;&gt;04&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:9.5px;color:#D4D4CE;&quot;&gt;SAT · DEC 19&lt;br&gt;Conference Sat&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#222220;strokeColor=#0A0A0A;fontFamily=Helvetica;fontSize=11;align=center;" vertex="1" parent="s2">
+          <mxGeometry x="172" y="262" width="144" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_arrow" value="↓&amp;nbsp;&amp;nbsp;TAP ANY VIDEO → FOCUS OVERLAY PLAYER" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontStyle=1;fontColor=#585852;" vertex="1" parent="s2">
+          <mxGeometry x="16" y="366" width="300" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_focus" value="&lt;div style=&quot;color:#F7F7F5;&quot;&gt;&lt;span style=&quot;font-size:9.5px;color:#B8B8B0;&quot;&gt;← BACK&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;01 / 15&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;×&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;&quot;&gt;▶&amp;nbsp;&amp;nbsp;ON-PAGE YOUTUBE PLAYER&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#D4D4CE;&quot;&gt;Full Description · Exact Service Date&lt;br&gt;&lt;br&gt;[ YOUTUBE ↗ ]&amp;nbsp;&amp;nbsp;[ SHARE ]&amp;nbsp;&amp;nbsp;[ ← PREV ]&amp;nbsp;&amp;nbsp;[ NEXT → ]&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#161614;strokeColor=#0A0A0A;fontFamily=Helvetica;align=center;verticalAlign=middle;spacing=10;" vertex="1" parent="s2">
+          <mxGeometry x="16" y="396" width="300" height="198" as="geometry" />
+        </mxCell>
+        <mxCell id="s2_foot" value="ZERO LAG · LAZY THUMBNAILS · AUTO-SYNCED" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F5;strokeColor=#E5E5DF;fontFamily=Helvetica;fontSize=9.5;fontColor=#585852;align=center;" vertex="1" parent="s2">
+          <mxGeometry x="16" y="614" width="300" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== SCREEN 3: 03 CHURCH ==================== -->
+        <mxCell id="s3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A0A0A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="752" y="122" width="332" height="668" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_tag" value="SCREEN 03 · CHURCH (ABOUT / INFO)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#0A0A0A;" vertex="1" parent="s3">
+          <mxGeometry x="16" y="10" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_nav1" value="&lt;b&gt;EEECA&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;አማርኛ · A · ◐ · &lt;b&gt;GIVE&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F5;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=center;" vertex="1" parent="s3">
+          <mxGeometry x="16" y="40" width="300" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_nav2" value="SUNDAY&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;WATCH&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;u&gt;&lt;b&gt;CHURCH&lt;/b&gt;&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=center;" vertex="1" parent="s3">
+          <mxGeometry x="16" y="70" width="300" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_sub" value="&lt;u&gt;&lt;b&gt;ABOUT&lt;/b&gt;&lt;/u&gt;&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;SERVE&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;FAQ&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;CONTACT" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F5;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10;fontColor=#0A0A0A;align=center;" vertex="1" parent="s3">
+          <mxGeometry x="16" y="112" width="300" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_crest" value="&lt;b&gt;[ OFFICIAL EEECA EMBLEM ]&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333330;&quot;&gt;“Thus far the Lord has helped us.”&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:9.5px;color:#585852;&quot;&gt;1 SAMUEL 7:12&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F5;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=11;align=center;verticalAlign=middle;" vertex="1" parent="s3">
+          <mxGeometry x="16" y="158" width="300" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_mis" value="&lt;span style=&quot;font-size:9.5px;color:#585852;&quot;&gt;MISSION&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#0A0A0A;&quot;&gt;Glorify God, preach the Gospel &amp;amp; disciple Atlanta.&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;fontFamily=Helvetica;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="s3">
+          <mxGeometry x="16" y="254" width="144" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_vis" value="&lt;span style=&quot;font-size:9.5px;color:#585852;&quot;&gt;VISION&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#0A0A0A;&quot;&gt;Christ-centered Ethiopian fellowship across generations.&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;fontFamily=Helvetica;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="s3">
+          <mxGeometry x="172" y="254" width="144" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_r1" value="01&amp;nbsp;&amp;nbsp;STATEMENT OF FAITH (10 BELIEFS)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;+" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=left;spacingLeft=12;" vertex="1" parent="s3">
+          <mxGeometry x="16" y="356" width="300" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_r2" value="02&amp;nbsp;&amp;nbsp;SERVE — JOIN A MINISTRY&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;+" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=left;spacingLeft=12;" vertex="1" parent="s3">
+          <mxGeometry x="16" y="398" width="300" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_r3" value="03&amp;nbsp;&amp;nbsp;VISITOR FAQ &amp;amp; YOUTH PROGRAM&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;+" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=left;spacingLeft=12;" vertex="1" parent="s3">
+          <mxGeometry x="16" y="440" width="300" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_r4" value="04&amp;nbsp;&amp;nbsp;CONTACT, TIMES &amp;amp; DIRECTIONS&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;+" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=left;spacingLeft=12;" vertex="1" parent="s3">
+          <mxGeometry x="16" y="482" width="300" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_addr" value="&lt;b&gt;4528 Rockbridge Rd SW, Stone Mountain, GA&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#585852;&quot;&gt;Google Maps 1-Tap · info@eeeca.org · Sat Youth 11AM&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFEFE9;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;align=center;verticalAlign=middle;" vertex="1" parent="s3">
+          <mxGeometry x="16" y="532" width="300" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="s3_foot" value="CLEAN + / − ACCORDIONS · ZERO VISUAL NOISE" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F5;strokeColor=#E5E5DF;fontFamily=Helvetica;fontSize=9.5;fontColor=#585852;align=center;" vertex="1" parent="s3">
+          <mxGeometry x="16" y="614" width="300" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== SCREEN 4: GIVE OVERLAY ==================== -->
+        <mxCell id="s4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A0A0A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1108" y="122" width="332" height="668" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_tag" value="OVERLAY · GIVE (100% ON-SITE)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#0A0A0A;" vertex="1" parent="s4">
+          <mxGeometry x="16" y="10" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_hdr" value="&lt;b&gt;[Logo] GIVE&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;&amp;nbsp;STRIPE &amp;amp; ZELLE&amp;nbsp;&amp;nbsp;&amp;nbsp;·&amp;nbsp;&amp;nbsp;&amp;nbsp;CLOSE ×" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F5;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=center;" vertex="1" parent="s4">
+          <mxGeometry x="16" y="40" width="300" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- LEFT COLUMN: STRIPE -->
+        <mxCell id="s4_left" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;" vertex="1" parent="s4">
+          <mxGeometry x="16" y="88" width="166" height="512" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_l_hdr" value="&lt;b&gt;ONLINE (STRIPE)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#585852;" vertex="1" parent="s4">
+          <mxGeometry x="26" y="96" width="146" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_l_fund" value="&lt;b&gt;TITHE&lt;/b&gt; · OFFERING&lt;br&gt;MISSIONS · BUILDING" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F5;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=9.5;align=center;" vertex="1" parent="s4">
+          <mxGeometry x="26" y="122" width="146" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_l_freq" value="&lt;b&gt;ONE-TIME&lt;/b&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;MONTHLY" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A0A0A;fontFamily=Helvetica;fontSize=9.5;align=center;" vertex="1" parent="s4">
+          <mxGeometry x="26" y="174" width="146" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_l_amt" value="$25&amp;nbsp;&amp;nbsp;&lt;b&gt;[$50]&lt;/b&gt;&amp;nbsp;&amp;nbsp;$100&amp;nbsp;&amp;nbsp;$250" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F5;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10;align=center;" vertex="1" parent="s4">
+          <mxGeometry x="26" y="210" width="146" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_l_ap" value="&lt;b&gt; Pay&lt;/b&gt;&amp;nbsp;&amp;nbsp;(Native Sheet)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0A0A0A;strokeColor=#0A0A0A;fontFamily=Helvetica;fontSize=11;fontColor=#FFFFFF;align=center;" vertex="1" parent="s4">
+          <mxGeometry x="26" y="252" width="146" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_l_gp" value="&lt;b&gt;G Pay&lt;/b&gt;&amp;nbsp;&amp;nbsp;/&amp;nbsp;&amp;nbsp;Stripe Link" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A0A0A;fontFamily=Helvetica;fontSize=11;fontColor=#0A0A0A;align=center;" vertex="1" parent="s4">
+          <mxGeometry x="26" y="296" width="146" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_l_card" value="&lt;span style=&quot;font-size:9.5px;color:#585852;&quot;&gt;OR CARD / BANK&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#0A0A0A;&quot;&gt;Card Number&lt;br&gt;MM/YY · CVC&lt;br&gt;Receipt Email&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F5;strokeColor=#D4D4CE;fontFamily=Helvetica;align=center;verticalAlign=middle;" vertex="1" parent="s4">
+          <mxGeometry x="26" y="340" width="146" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_l_go" value="&lt;b&gt;GIVE $50 · TITHE&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0A0A0A;strokeColor=#0A0A0A;fontFamily=Helvetica;fontSize=10.5;fontColor=#F7F7F5;align=center;" vertex="1" parent="s4">
+          <mxGeometry x="26" y="446" width="146" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_l_note" value="100% on this page.&lt;br&gt;Zero app downloads.&lt;br&gt;Instant receipt." style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=9.5;fontColor=#585852;" vertex="1" parent="s4">
+          <mxGeometry x="26" y="496" width="146" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- RIGHT COLUMN: ZELLE -->
+        <mxCell id="s4_right" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFEFE9;strokeColor=#D4D4CE;" vertex="1" parent="s4">
+          <mxGeometry x="190" y="88" width="126" height="512" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_r_hdr" value="&lt;b&gt;ZELLE (0% FEE)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#0A0A0A;" vertex="1" parent="s4">
+          <mxGeometry x="196" y="96" width="114" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_r_qr" value="&lt;b style=&quot;font-size:11px;&quot;&gt;[ QR CODE ]&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:9px;color:#585852;&quot;&gt;Scan with&lt;br&gt;Bank App&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A0A0A;fontFamily=Helvetica;align=center;verticalAlign=middle;" vertex="1" parent="s4">
+          <mxGeometry x="200" y="126" width="106" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_r_steps" value="&lt;div style=&quot;text-align:left;font-size:9.5px;color:#333330;line-height:1.5;&quot;&gt;&lt;b&gt;1.&lt;/b&gt; Open Bank App&lt;br&gt;&lt;b&gt;2.&lt;/b&gt; Tap Zelle &amp;amp; Scan&lt;br&gt;&lt;b&gt;3.&lt;/b&gt; Enter Amount&lt;br&gt;&lt;b&gt;4.&lt;/b&gt; Add Fund Memo&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F5;strokeColor=#D4D4CE;fontFamily=Helvetica;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="s4">
+          <mxGeometry x="200" y="246" width="106" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_r_email" value="info@eeeca.org" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10;fontColor=#0A0A0A;align=center;" vertex="1" parent="s4">
+          <mxGeometry x="200" y="384" width="106" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_r_copy" value="&lt;b&gt;COPY ZELLE&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A0A0A;fontFamily=Helvetica;fontSize=10;fontColor=#0A0A0A;align=center;" vertex="1" parent="s4">
+          <mxGeometry x="200" y="432" width="106" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="s4_r_note" value="100% goes to&lt;br&gt;EEECA · $0 fee" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=9.5;fontColor=#585852;" vertex="1" parent="s4">
+          <mxGeometry x="200" y="482" width="106" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s4_foot" value="APPLE PAY · GOOGLE PAY · CARD · ZELLE QR" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F5;strokeColor=#E5E5DF;fontFamily=Helvetica;fontSize=9.5;fontColor=#585852;align=center;" vertex="1" parent="s4">
+          <mxGeometry x="16" y="614" width="300" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- BOTTOM ACCESSIBILITY BAR -->
+        <mxCell id="a1" value="&lt;b style=&quot;font-size:12px;color:#0A0A0A;&quot;&gt;BILINGUAL SWITCH (EN ↔ አማርኛ)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#585852;&quot;&gt;1 tap translates every page, sermon date, belief, FAQ, giving form &amp;amp; receipt into Amharic or English.&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A0A0A;strokeWidth=1.2;fontFamily=Helvetica;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=14;" vertex="1" parent="1">
+          <mxGeometry x="40" y="818" width="448" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="&lt;b style=&quot;font-size:12px;color:#0A0A0A;&quot;&gt;SINGLE-BUTTON TEXT ZOOM (A)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#585852;&quot;&gt;Cycles A → A+ → A++ (Extra Large + Bold Contrast) → A−− → A− → A. Header size stays locked.&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A0A0A;strokeWidth=1.2;fontFamily=Helvetica;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=14;" vertex="1" parent="1">
+          <mxGeometry x="516" y="818" width="448" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="&lt;b style=&quot;font-size:12px;color:#0A0A0A;&quot;&gt;LIGHT / DARK CONTRAST (◐)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#585852;&quot;&gt;Clean Yeezy-inspired warm off-white &amp;amp; charcoal palette with automatic Stripe Checkout theme sync.&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A0A0A;strokeWidth=1.2;fontFamily=Helvetica;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=14;" vertex="1" parent="1">
+          <mxGeometry x="992" y="818" width="448" height="100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
