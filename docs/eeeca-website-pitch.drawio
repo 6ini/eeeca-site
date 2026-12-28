@@ -49,16 +49,16 @@
         </mxCell>
 
         <!-- ARROWS: NAV -> PAGES -->
-        <mxCell id="e_nav_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0A0A0A;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.14;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="nav_group" target="col1">
+        <mxCell id="e_nav_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0A0A0A;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.1186;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="nav_group" target="col1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_nav_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0A0A0A;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.39;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="nav_group" target="col2">
+        <mxCell id="e_nav_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0A0A0A;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.3729;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="nav_group" target="col2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_nav_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0A0A0A;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.64;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="nav_group" target="col3">
+        <mxCell id="e_nav_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0A0A0A;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.6271;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="nav_group" target="col3">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_nav_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0A0A0A;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.89;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="nav_group" target="col4">
+        <mxCell id="e_nav_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0A0A0A;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.8814;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="nav_group" target="col4">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
@@ -74,13 +74,13 @@
         </mxCell>
 
         <!-- ARROWS: PAGES <-> BACKEND -->
-        <mxCell id="e_b1" value="Instant Edge Delivery" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#585852;strokeWidth=1.3;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=10;fontColor=#585852;labelBackgroundColor=#F7F7F5;exitX=0.38;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="infra1" target="col1">
+        <mxCell id="e_b1" value="Instant Edge Delivery" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#585852;strokeWidth=1.3;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=10;fontColor=#585852;labelBackgroundColor=#F7F7F5;exitX=0.3739;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="infra1" target="col1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_b2" value="Live Sermons + Exact Dates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#585852;strokeWidth=1.3;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=10;fontColor=#585852;labelBackgroundColor=#F7F7F5;exitX=0.25;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="infra2" target="col2">
+        <mxCell id="e_b2" value="Live Sermons + Exact Dates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#585852;strokeWidth=1.3;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=10;fontColor=#585852;labelBackgroundColor=#F7F7F5;exitX=0.0991;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="infra2" target="col2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_b3" value="Apple Pay · Card · Monthly" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#585852;strokeWidth=1.3;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Helvetica;fontSize=10;fontColor=#585852;labelBackgroundColor=#F7F7F5;exitX=0.65;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="infra3" target="col4">
+        <mxCell id="e_b3" value="Apple Pay · Card · Monthly" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#585852;strokeWidth=1.3;endArrow=block;endFill=1;startArrow=block;startFill=1;fontFamily=Helvetica;fontSize=10;fontColor=#585852;labelBackgroundColor=#F7F7F5;exitX=0.6261;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="infra3" target="col4">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
@@ -210,16 +210,16 @@
         <mxCell id="s3_vis" value="&lt;span style=&quot;font-size:9.5px;color:#585852;&quot;&gt;VISION&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#0A0A0A;&quot;&gt;Christ-centered Ethiopian fellowship across generations.&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;fontFamily=Helvetica;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="s3">
           <mxGeometry x="172" y="254" width="144" height="88" as="geometry" />
         </mxCell>
-        <mxCell id="s3_r1" value="01&amp;nbsp;&amp;nbsp;STATEMENT OF FAITH (10 BELIEFS)&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;+" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=left;spacingLeft=12;" vertex="1" parent="s3">
+        <mxCell id="s3_r1" value="&lt;table style=&quot;width:272px;border-collapse:collapse;font-size:10.5px;color:#0A0A0A;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;text-align:left;&quot;&gt;01&amp;nbsp;&amp;nbsp;STATEMENT OF FAITH (10 BELIEFS)&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#585852;font-weight:700;&quot;&gt;+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=left;spacingLeft=12;spacingRight=12;" vertex="1" parent="s3">
           <mxGeometry x="16" y="356" width="300" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="s3_r2" value="02&amp;nbsp;&amp;nbsp;SERVE — JOIN A MINISTRY&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;+" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=left;spacingLeft=12;" vertex="1" parent="s3">
+        <mxCell id="s3_r2" value="&lt;table style=&quot;width:272px;border-collapse:collapse;font-size:10.5px;color:#0A0A0A;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;text-align:left;&quot;&gt;02&amp;nbsp;&amp;nbsp;SERVE — JOIN A MINISTRY&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#585852;font-weight:700;&quot;&gt;+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=left;spacingLeft=12;spacingRight=12;" vertex="1" parent="s3">
           <mxGeometry x="16" y="398" width="300" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="s3_r3" value="03&amp;nbsp;&amp;nbsp;VISITOR FAQ &amp;amp; YOUTH PROGRAM&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;+" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=left;spacingLeft=12;" vertex="1" parent="s3">
+        <mxCell id="s3_r3" value="&lt;table style=&quot;width:272px;border-collapse:collapse;font-size:10.5px;color:#0A0A0A;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;text-align:left;&quot;&gt;03&amp;nbsp;&amp;nbsp;VISITOR FAQ &amp;amp; YOUTH PROGRAM&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#585852;font-weight:700;&quot;&gt;+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=left;spacingLeft=12;spacingRight=12;" vertex="1" parent="s3">
           <mxGeometry x="16" y="440" width="300" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="s3_r4" value="04&amp;nbsp;&amp;nbsp;CONTACT, TIMES &amp;amp; DIRECTIONS&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;+" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=left;spacingLeft=12;" vertex="1" parent="s3">
+        <mxCell id="s3_r4" value="&lt;table style=&quot;width:272px;border-collapse:collapse;font-size:10.5px;color:#0A0A0A;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;text-align:left;&quot;&gt;04&amp;nbsp;&amp;nbsp;CONTACT, TIMES &amp;amp; DIRECTIONS&lt;/td&gt;&lt;td style=&quot;text-align:right;color:#585852;font-weight:700;&quot;&gt;+&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;fontColor=#0A0A0A;align=left;spacingLeft=12;spacingRight=12;" vertex="1" parent="s3">
           <mxGeometry x="16" y="482" width="300" height="36" as="geometry" />
         </mxCell>
         <mxCell id="s3_addr" value="&lt;b&gt;4528 Rockbridge Rd SW, Stone Mountain, GA&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#585852;&quot;&gt;Google Maps 1-Tap · info@eeeca.org · Sat Youth 11AM&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFEFE9;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10.5;align=center;verticalAlign=middle;" vertex="1" parent="s3">
@@ -256,7 +256,7 @@
         <mxCell id="s4_l_amt" value="$25&amp;nbsp;&amp;nbsp;&lt;b&gt;[$50]&lt;/b&gt;&amp;nbsp;&amp;nbsp;$100&amp;nbsp;&amp;nbsp;$250" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F7F5;strokeColor=#D4D4CE;fontFamily=Helvetica;fontSize=10;align=center;" vertex="1" parent="s4">
           <mxGeometry x="26" y="210" width="146" height="32" as="geometry" />
         </mxCell>
-        <mxCell id="s4_l_ap" value="&lt;b&gt; Pay&lt;/b&gt;&amp;nbsp;&amp;nbsp;(Native Sheet)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0A0A0A;strokeColor=#0A0A0A;fontFamily=Helvetica;fontSize=11;fontColor=#FFFFFF;align=center;" vertex="1" parent="s4">
+        <mxCell id="s4_l_ap" value="&lt;b&gt;Apple Pay&lt;/b&gt;&amp;nbsp;&amp;nbsp;(Native)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0A0A0A;strokeColor=#0A0A0A;fontFamily=Helvetica;fontSize=11;fontColor=#FFFFFF;align=center;" vertex="1" parent="s4">
           <mxGeometry x="26" y="252" width="146" height="36" as="geometry" />
         </mxCell>
         <mxCell id="s4_l_gp" value="&lt;b&gt;G Pay&lt;/b&gt;&amp;nbsp;&amp;nbsp;/&amp;nbsp;&amp;nbsp;Stripe Link" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0A0A0A;fontFamily=Helvetica;fontSize=11;fontColor=#0A0A0A;align=center;" vertex="1" parent="s4">
