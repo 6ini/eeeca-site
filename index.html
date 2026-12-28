@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>EEECA — Atlanta</title>
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
+  <link rel="preconnect" href="https://www.youtube.com" crossorigin />
+  <link rel="preconnect" href="https://s.ytimg.com" crossorigin />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+  <meta name="description" content="Ebenezer Ethiopian Evangelical Church Atlanta (EEECA). Sunday Worship 10:30 AM EST in Stone Mountain, GA." />
+  <style>
+    :root {
+      --bg: #F7F7F5;
+      --surface: #EFEFE9;
+      --ink: #0A0A0A;
+      --muted: #585852;
+      --line: rgba(10, 10, 10, 0.12);
+      --line-strong: rgba(10, 10, 10, 0.3);
+      --inv-bg: #0A0A0A;
+      --inv-fg: #F7F7F5;
+      --live: #16A34A;
+      --fs-base: 16px;
+      --fs-sm: 14px;
+      --fs-label: 12px;
+    }
+    html.dark {
+      --bg: #080808;
+      --surface: #121211;
+      --ink: #F3F3EF;
+      --muted: #9A9A92;
+      --line: rgba(243, 243, 239, 0.13);
+      --line-strong: rgba(243, 243, 239, 0.32);
+      --inv-bg: #F3F3EF;
+      --inv-fg: #080808;
+      --live: #22C55E;
+    }
+    /* 5-STEP TEXT ZOOM CYCLE: 0 (base) -> +1 (slightly bigger) -> +2 (larger + bold) -> -2 (lowest) -> -1 -> 0 */
+    html.text-m2 { font-size: 13px; --fs-base: 13px; --fs-sm: 11.5px; --fs-label: 10.5px; }
+    html.text-m1 { font-size: 14.5px; --fs-base: 14.5px; --fs-sm: 13px; --fs-label: 11px; }
+    html.text-1  { font-size: 19px; --fs-base: 19px; --fs-sm: 16.5px; --fs-label: 13.5px; }
+    html.text-2  { font-size: 23px; --fs-base: 23px; --fs-sm: 19.5px; --fs-label: 16px; --muted: #3A3A36; }
+    html.dark.text-2 { --muted: #C2C2BA; }
+
+    /* Sleek Bold Enhancement on Max Zoom (+2) — Content Only, Header Stays Locked */
+    html.text-2 main,
+    html.text-2 footer,
+    html.text-2 .focus-overlay,
+    html.text-2 .give-overlay,
+    html.text-2 .drawer { font-weight: 600; }
+    html.text-2 .stage-title,
+    html.text-2 .clock-val,
+    html.text-2 .ytile-title,
+    html.text-2 .statement-txt,
+    html.text-2 .btn,
+    html.text-2 .btn-ghost,
+    html.text-2 .row-btn,
+    html.text-2 .m { font-weight: 700; }
+    html.text-2 .topbar .m { font-weight: 600; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: var(--fs-base);
+      line-height: 1.5;
+      font-family: "Helvetica Neue", Helvetica, Arial, "Noto Sans Ethiopic", "Kefa", "Nyala", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    main, footer { overflow-x: clip; }
+    main { padding-top: 93px; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; }
+
+    .m {
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Noto Sans Ethiopic", "Kefa", monospace;
+      font-size: var(--fs-label);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+    html[lang="am"] .m { letter-spacing: 0.02em; text-transform: none; }
+    .muted { color: var(--muted); }
+    .wrap { max-width: 1380px; margin: 0 auto; padding: 0 20px; }
+    @media (min-width: 640px) { .wrap { padding: 0 36px; } }
+
+    .eeeca-logo { display: block; width: auto; height: 28px; object-fit: contain; }
+    html.dark .eeeca-logo { filter: drop-shadow(0 0 1px rgba(243, 243, 239, 0.3)); }
+
+    /* FIXED ULTRA-MINIMAL YZY HEADER: OPTIONS ON TOP, 3 MAIN PAGES BELOW */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar .m { font-size: 13.5px; font-weight: 600; letter-spacing: 0.12em; line-height: 1; white-space: nowrap; }
+    html[lang="am"] .topbar .m { font-size: 15px; font-weight: 600; letter-spacing: 0.02em; }
+    .topbar-opts {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .utils { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    @media (min-width: 640px) { .utils { gap: 18px; } }
+    .util-btn { padding: 8px 2px; display: inline-flex; align-items: center; opacity: 0.85; transition: opacity 140ms ease; }
+    .util-btn:hover { opacity: 1; }
+    .size-toggle {
+      min-width: 34px;
+      justify-content: center;
+      text-align: center;
+      letter-spacing: 0.04em !important;
+      font-variant-numeric: tabular-nums;
+    }
+    html.text-2 .size-toggle { font-weight: 800 !important; opacity: 1; }
+    html.text-1 .size-toggle, html.text-m1 .size-toggle, html.text-m2 .size-toggle { opacity: 1; }
+
+    /* Original Black & White Circle Theme Toggle */
+    .theme-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background: linear-gradient(90deg, var(--ink) 50%, transparent 50%);
+      display: inline-block;
+      vertical-align: middle;
+      transition: transform 220ms ease;
+    }
+    html.dark .theme-dot { transform: rotate(180deg); }
+
+    /* 3 Main Pages Row Directly Below Options */
+    .pages-nav {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+    }
+    @media (min-width: 640px) { .pages-nav { gap: 48px; } }
+    .page-tab {
+      position: relative;
+      padding: 8px 2px;
+      opacity: 0.45;
+      transition: opacity 150ms ease;
+    }
+    .topbar .page-tab { font-size: 14px; font-weight: 600; letter-spacing: 0.14em; }
+    html[lang="am"] .topbar .page-tab { font-size: 15.5px; font-weight: 600; letter-spacing: 0.02em; }
+    .page-tab:hover, .page-tab.active { opacity: 1; }
+    .page-tab.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--ink); }
+
+    /* Clean Buttons */
+    .btn {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border: 1px solid var(--inv-bg);
+      background: var(--inv-bg);
+      color: var(--inv-fg);
+      text-align: center;
+      transition: opacity 140ms ease;
+    }
+    .btn:hover { opacity: 0.84; }
+    .btn-ghost {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      text-align: center;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .btn-ghost:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .full { width: 100%; }
+    .u-link { text-decoration: underline; text-underline-offset: 4px; transition: opacity 140ms ease; }
+    .u-link:hover { opacity: 0.55; }
+
+    /* Live Sunday Banner (Quiet, Stark) */
+    .live-banner {
+      display: none;
+      margin-bottom: 24px;
+      padding: 14px 18px;
+      background: var(--inv-bg);
+      color: var(--inv-fg);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .live-banner.show { display: flex; }
+
+    /* 3 Pages */
+    .view { display: none; min-height: calc(100vh - 116px); padding: 28px 0 64px; }
+    .view.active { display: block; animation: fadeIn 160ms ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* PAGE 01: SUNDAY (Clean, Unboxed, Serene) */
+    .sunday-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 18px; padding-bottom: 20px; margin-bottom: 32px; border-bottom: 1px solid var(--line); }
+    .sunday-grid { display: grid; grid-template-columns: 1fr; gap: 44px; align-items: start; }
+    @media (min-width: 960px) { .sunday-grid { grid-template-columns: 7.2fr 4.8fr; gap: 60px; align-items: center; } }
+    .sunday-grid > div, .big-clock > div, .give-shell > div, .contact-grid > div { min-width: 0; }
+    .stage-title { margin: 14px 0 0; font-size: clamp(1.1rem, 2.1vw, 1.5rem); font-weight: 400; letter-spacing: -0.015em; text-transform: uppercase; }
+    html[lang="am"] .stage-title { text-transform: none; letter-spacing: 0; }
+    .stage-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+
+    .next-box { display: flex; flex-direction: column; gap: 24px; }
+    .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+    .dot.live { background: var(--live); box-shadow: 0 0 0 4px color-mix(in srgb, var(--live) 25%, transparent); }
+    .big-clock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .clock-val { display: block; font-size: clamp(1.45rem, 3.1vw, 2.5rem); font-weight: 400; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+    .quiet-specs { display: flex; flex-direction: column; gap: 10px; }
+    .quiet-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; }
+    .sunday-foot { margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+    /* Frameless 16:9 Video Frame */
+    .vframe { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #101010; overflow: hidden; contain: layout paint style; }
+    .vframe iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 4; opacity: 0; transition: opacity 200ms ease; }
+    .vframe iframe.ready { opacity: 1; }
+    .vposter { position: absolute; inset: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #121211; color: #F5F5F0; z-index: 2; overflow: hidden; }
+    .vposter img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transform: translateZ(0); transition: transform 260ms ease, opacity 180ms ease; }
+    .vposter:hover img { transform: scale(1.02) translateZ(0); opacity: 0.98; }
+    .vpill { position: relative; z-index: 3; display: inline-flex; align-items: center; gap: 9px; padding: 10px 18px; background: rgba(10, 10, 10, 0.86); color: #F7F7F5; border: 1px solid rgba(247, 247, 245, 0.5); transition: background-color 140ms ease, color 140ms ease; }
+    .vposter:hover .vpill { background: #F7F7F5; color: #0A0A0A; }
+
+    /* PAGE 02: WATCH (Pure Frameless YZY Showroom Grid) */
+    .watch-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 20px; margin-bottom: 34px; border-bottom: 1px solid var(--line); }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 20px; }
+    .fbtn { opacity: 0.44; transition: opacity 140ms ease; padding: 4px 0; }
+    .fbtn:hover, .fbtn.active { opacity: 1; }
+    .fbtn.active { text-decoration: underline; text-underline-offset: 6px; }
+
+    .yzy-grid { display: grid; grid-template-columns: 1fr; gap: 36px 24px; }
+    @media (min-width: 640px) { .yzy-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1020px) { .yzy-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 26px; } }
+    .ytile { text-align: left; display: flex; flex-direction: column; gap: 10px; contain: layout style; }
+    .ytile-thumb { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--surface); overflow: hidden; }
+    .ytile-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transform: translateZ(0); transition: transform 260ms ease; }
+    .ytile:hover .ytile-thumb img { transform: scale(1.03) translateZ(0); }
+    .ytile-meta { display: flex; justify-content: space-between; gap: 12px; }
+    .ytile-title { font-size: var(--fs-sm); line-height: 1.4; text-transform: uppercase; }
+    html[lang="am"] .ytile-title { text-transform: none; }
+
+    /* PAGE 03: CHURCH (Quiet Hairline Directory) */
+    .church-shell { max-width: 960px; margin: 0 auto; }
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 24px; padding-bottom: 18px; margin-bottom: 34px; border-bottom: 1px solid var(--line); }
+    .crest-block { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 6px 0 34px; margin-bottom: 34px; border-bottom: 1px solid var(--line); }
+    .crest-logo { height: 78px; width: auto; }
+    .statement-grid { display: grid; grid-template-columns: 1fr; gap: 28px; padding-bottom: 36px; margin-bottom: 30px; border-bottom: 1px solid var(--line); }
+    @media (min-width: 720px) { .statement-grid { grid-template-columns: 1fr 1fr; gap: 44px; } }
+    .statement-txt { margin: 10px 0 0; font-size: clamp(1.05rem, 1.8vw, 1.3rem); line-height: 1.5; font-weight: 400; }
+    .row-item { border-bottom: 1px solid var(--line); padding: 18px 0; }
+    .row-btn { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; text-align: left; }
+    .serve-row { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 18px 8px; border-bottom: 1px solid var(--line); cursor: pointer; transition: background-color 140ms ease; }
+    .serve-row:hover { background: var(--surface); }
+    @media (min-width: 720px) { .serve-row { grid-template-columns: 4fr 5fr 3fr; align-items: center; gap: 20px; padding: 18px 12px; } }
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 36px; }
+    @media (min-width: 720px) { .contact-grid { grid-template-columns: 1fr 1fr; gap: 52px; } }
+
+    .y-label { display: block; margin-bottom: 6px; }
+    .y-input { width: 100%; min-height: 46px; background: transparent; border: none; border-bottom: 1px solid var(--line-strong); padding: 10px 0; color: var(--ink); font: inherit; font-size: var(--fs-base); outline: none; border-radius: 0; }
+    .y-input:focus { border-bottom-color: var(--ink); }
+
+    /* Focus Video Overlay */
+    .focus-overlay { position: fixed; inset: 0; z-index: 60; background: var(--bg); display: none; flex-direction: column; justify-content: space-between; padding: 20px; overflow-y: auto; }
+    @media (min-width: 640px) { .focus-overlay { padding: 26px 40px; } }
+    .focus-overlay.open { display: flex; animation: fadeIn 160ms ease; }
+    .focus-inner { width: 100%; max-width: 1020px; margin: auto; padding: 20px 0; }
+
+    .video-desc { margin: 8px 0 0; font-size: var(--fs-sm); line-height: 1.55; display: none; }
+    .video-desc.show { display: block; }
+
+    /* Split Give Modal (On-Site Stripe Apple Pay / Google Pay / Card + Zelle QR Barcode) */
+    .give-overlay { position: fixed; inset: 0; z-index: 75; background: var(--bg); display: none; flex-direction: column; justify-content: space-between; padding: 20px; overflow-y: auto; }
+    @media (min-width: 640px) { .give-overlay { padding: 26px 40px; } }
+    .give-overlay.open { display: flex; animation: fadeIn 160ms ease; }
+    .give-shell { width: 100%; max-width: 1080px; margin: 20px auto; display: grid; grid-template-columns: 1fr; gap: 36px; align-items: start; }
+    @media (min-width: 860px) { .give-shell { grid-template-columns: 7.2fr 4.8fr; gap: 48px; } }
+    .give-col { display: flex; flex-direction: column; gap: 16px; }
+    .config-box { padding: 20px; background: var(--surface); display: flex; flex-direction: column; gap: 14px; }
+    .zelle-box { padding: 26px; background: var(--surface); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+    .zelle-qr-frame { width: 210px; height: 210px; background: #FFFFFF; color: #0A0A0A; border: 1px solid rgba(10, 10, 10, 0.14); padding: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+    .zelle-qr-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .pay-express { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .apple-pay-btn { min-height: 50px; background: #000000; color: #FFFFFF; border: 1px solid #000000; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; font-weight: 600; font-size: 17px; letter-spacing: -0.01em; transition: opacity 140ms ease; }
+    .apple-pay-btn:hover { opacity: 0.84; }
+    .google-pay-btn { min-height: 50px; background: #FFFFFF; color: #0A0A0A; border: 1px solid rgba(10, 10, 10, 0.4); display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; font-weight: 600; font-size: 16px; transition: opacity 140ms ease; }
+    .google-pay-btn:hover { opacity: 0.84; }
+    .divider-row { display: flex; align-items: center; gap: 12px; color: var(--muted); }
+    .divider-row::before, .divider-row::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+    /* Native-Style Apple Pay / Google Pay Pop-Up Payment Sheet */
+    .wallet-scrim { position: fixed; inset: 0; z-index: 90; background: rgba(0, 0, 0, 0.56); opacity: 0; pointer-events: none; transition: opacity 180ms ease; }
+    .wallet-scrim.open { opacity: 1; pointer-events: auto; }
+    .wallet-sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      z-index: 91;
+      background: #1C1C1E;
+      color: #F5F5F7;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      padding: 20px 22px 28px;
+      transform: translate(-50%, 104%);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 -12px 44px rgba(0, 0, 0, 0.42);
+    }
+    .wallet-sheet.light-sheet { background: #FFFFFF; color: #0A0A0A; border: 1px solid rgba(10, 10, 10, 0.14); border-bottom: 0; }
+    .wallet-sheet.open { transform: translate(-50%, 0); }
+    .wallet-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 13px 0; border-bottom: 1px solid rgba(128, 128, 128, 0.22); font-size: 15px; }
+    .wallet-btn-primary { width: 100%; min-height: 50px; border-radius: 12px; background: #0A84FF; color: #FFFFFF; font-weight: 600; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px; transition: opacity 140ms ease; }
+    .wallet-btn-primary:hover { opacity: 0.9; }
+    .wallet-sheet.light-sheet .wallet-btn-primary { background: #1A73E8; }
+    .wallet-badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; letter-spacing: 0.1em; background: rgba(128, 128, 128, 0.22); }
+
+    /* Slide-Over Drawer (Visit / Serve / Prayer) */
+    .scrim { position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, 0.45); opacity: 0; pointer-events: none; transition: opacity 180ms ease; }
+    .scrim.open { opacity: 1; pointer-events: auto; }
+    .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 430px; z-index: 71; background: var(--bg); border-left: 1px solid var(--line); padding: 24px 28px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; transform: translateX(100%); transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .drawer.open { transform: translateX(0); }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    html.text-2 .g4 { grid-template-columns: repeat(2, 1fr); }
+
+    .foot { border-top: 1px solid var(--line); padding: 20px 0; }
+    .foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  </style>
+</head>
+<body>
+
+  <!-- FIXED ULTRA-MINIMAL YZY HEADER: OPTIONS ABOVE 3 MAIN PAGES -->
+  <header class="topbar">
+    <div class="wrap topbar-opts">
+      <button type="button" onclick="goPage('sunday')" class="brand" aria-label="EEECA Home">
+        <img src="./logo.png" alt="EEECA Logo" class="eeeca-logo" width="21" height="24" />
+        <span id="brandText" class="m" style="letter-spacing:0.2em;">EEECA</span>
+      </button>
+
+      <div class="utils">
+        <button type="button" id="langBtn" onclick="toggleLang()" class="util-btn m" aria-label="Switch Language">አማርኛ</button>
+        <button type="button" id="textSizeBtn" onclick="cycleTextSize()" class="util-btn size-toggle m" aria-label="Text size: Normal" title="Text size">A</button>
+        <button type="button" onclick="toggleTheme()" class="util-btn" aria-label="Toggle Light or Dark Mode"><span class="theme-dot"></span></button>
+        <button type="button" onclick="openGiveModal()" class="util-btn m u-link" style="opacity:1;" data-i18n="give">GIVE</button>
+      </div>
+    </div>
+
+    <nav class="wrap pages-nav" aria-label="Pages">
+      <button type="button" onclick="goPage('sunday')" data-page="sunday" class="page-tab m active" data-i18n="p_sunday">SUNDAY</button>
+      <button type="button" onclick="goPage('watch')" data-page="watch" class="page-tab m" data-i18n="p_watch">WATCH</button>
+      <button type="button" onclick="goPage('church')" data-page="church" class="page-tab m" data-i18n="p_church">CHURCH</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PAGE 01 / SUNDAY -->
+    <section id="view-sunday" class="view active">
+      <div class="wrap">
+        <div id="liveBanner" class="live-banner">
+          <span style="display:inline-flex;align-items:center;gap:10px;"><span class="dot live"></span><span id="liveBannerTxt" class="m">SUNDAY SERVICE IS LIVE NOW</span></span>
+          <button type="button" onclick="playSunday()" class="m u-link" data-i18n="tap_watch_live">WATCH NOW ▶</button>
+        </div>
+
+        <div class="sunday-meta">
+          <span class="m muted" data-i18n="church_full">EBENEZER ETHIOPIAN EVANGELICAL CHURCH · ATLANTA</span>
+          <span class="m muted">4528 ROCKBRIDGE RD SW · STONE MOUNTAIN, GA</span>
+        </div>
+
+        <div class="sunday-grid">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;">
+              <span class="m muted" data-i18n="last_week">LATEST SUNDAY SERVICE</span>
+              <span id="sundayVideoDate" class="m muted">SUN · DEC 27, 2026</span>
+            </div>
+            <div id="sundayPlayer" class="vframe"></div>
+            <h1 id="sundayVideoTitle" class="stage-title">EEEC Atlanta Christmas Worship Sunday 12/27/2026</h1>
+            <p id="sundayVideoDesc" class="video-desc muted"></p>
+            <div class="stage-bar">
+              <div style="display:flex;gap:16px;align-items:center;">
+                <button type="button" id="pt1Btn" onclick="selectSundayPart(0)" class="m u-link">PART 1</button>
+                <button type="button" id="pt2Btn" onclick="selectSundayPart(1)" class="m muted" style="display:none;">PART 2</button>
+              </div>
+              <button type="button" id="shareSundayBtn" onclick="shareCurrentSunday()" class="m muted u-link" data-i18n="share_btn">SHARE (WHATSAPP / TEXT)</button>
+            </div>
+          </div>
+
+          <div class="next-box">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="m muted" data-i18n="upcoming">UPCOMING SERVICE</span>
+                <span class="m" style="display:inline-flex;align-items:center;gap:7px;">
+                  <span id="liveDot" class="dot"></span>
+                  <span id="liveLabel">NEXT SUNDAY</span>
+                </span>
+              </div>
+              <div id="nextDateLine" style="font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:400;letter-spacing:-0.015em;text-transform:uppercase;">Sunday · 10:30 AM EST</div>
+            </div>
+
+            <div class="big-clock" aria-live="polite">
+              <div><span id="cdD" class="clock-val">00</span><span class="m muted" data-i18n="d">DAYS</span></div>
+              <div><span id="cdH" class="clock-val">00</span><span class="m muted" data-i18n="h">HRS</span></div>
+              <div><span id="cdM" class="clock-val">00</span><span class="m muted" data-i18n="min">MIN</span></div>
+              <div><span id="cdS" class="clock-val">00</span><span class="m muted" data-i18n="s">SEC</span></div>
+            </div>
+
+            <div class="quiet-specs">
+              <div class="quiet-row"><span class="m muted" data-i18n="time_lbl">SUNDAY</span><span data-i18n="time_val">10:30 AM – 1:00 PM EST</span></div>
+              <div class="quiet-row"><span class="m muted" data-i18n="youth_lbl">YOUTH</span><span data-i18n="youth_val">Bi-Weekly Saturdays · 11 AM</span></div>
+              <div class="quiet-row"><span class="m muted" data-i18n="addr_lbl">ADDRESS</span><span>4528 Rockbridge Rd SW, Stone Mountain</span></div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <a href="https://www.google.com/maps/search/?api=1&query=4528+Rockbridge+Rd+SW,+Stone+Mountain,+GA+30083" target="_blank" rel="noopener noreferrer" class="btn m full" data-i18n="open_maps">OPEN DIRECTIONS (MAPS)</a>
+              <div class="g2">
+                <button type="button" onclick="openDrawer('visit')" class="btn-ghost m" data-i18n="plan_visit">VISIT INFO</button>
+                <button type="button" onclick="openDrawer('prayer')" class="btn-ghost m" data-i18n="prayer">PRAYER</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sunday-foot">
+          <button type="button" onclick="goPage('watch')" class="m u-link" data-i18n="goto_watch">WATCH MORE SERVICES →</button>
+          <button type="button" onclick="goPage('church')" class="m muted u-link" data-i18n="goto_church">ABOUT · SERVE · CONTACT →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 02 / WATCH -->
+    <section id="view-watch" class="view">
+      <div class="wrap">
+        <div class="watch-bar">
+          <div class="filter-row" role="tablist">
+            <button type="button" onclick="setFilter('all')" data-f="all" class="fbtn m active" id="filterAllBtn">ALL</button>
+            <button type="button" onclick="setFilter('sunday')" data-f="sunday" class="fbtn m" data-i18n="f_sun">SUNDAY</button>
+            <button type="button" onclick="setFilter('conference')" data-f="conference" class="fbtn m" data-i18n="f_conf">CONFERENCE</button>
+            <button type="button" onclick="setFilter('worship')" data-f="worship" class="fbtn m" data-i18n="f_mez">WORSHIP</button>
+          </div>
+          <span class="m muted">@EEEC_ATLANTA</span>
+        </div>
+        <div id="watchGrid" class="yzy-grid"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 03 / CHURCH -->
+    <section id="view-church" class="view">
+      <div class="wrap church-shell">
+        <div class="sub-tabs" role="tablist">
+          <button type="button" onclick="setChurchTab('about')" data-ct="about" class="fbtn m active" data-i18n="ct_about">ABOUT & BELIEFS</button>
+          <button type="button" onclick="setChurchTab('serve')" data-ct="serve" class="fbtn m" data-i18n="ct_serve">SERVE (08)</button>
+          <button type="button" onclick="setChurchTab('faq')" data-ct="faq" class="fbtn m" data-i18n="ct_faq">FAQ</button>
+          <button type="button" onclick="setChurchTab('contact')" data-ct="contact" class="fbtn m" data-i18n="ct_contact">VISIT & CONTACT</button>
+        </div>
+        <div id="churchContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in m muted">
+      <span style="display:inline-flex;align-items:center;gap:9px;">
+        <img src="./logo.png" alt="" class="eeeca-logo" style="height:18px;" width="16" height="18" />
+        EEECA · STONE MOUNTAIN, GA
+      </span>
+      <span>© <span id="copyYear">2026</span> EEECA.ORG</span>
+    </div>
+  </footer>
+
+  <!-- CLICK-TO-FOCUS VIDEO VIEW -->
+  <div id="focusOverlay" class="focus-overlay" role="dialog" aria-modal="true" aria-labelledby="focusTitle">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);gap:12px;">
+      <button type="button" onclick="closeFocus()" class="m" data-i18n="back_grid">← BACK</button>
+      <span id="focusCode" class="m muted">01 / 15</span>
+      <button type="button" onclick="closeFocus()" class="m">×</button>
+    </div>
+    <div class="focus-inner">
+      <div id="focusPlayer" class="vframe"></div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:14px;margin-top:18px;">
+        <div style="min-width:0;flex:1 1 320px;">
+          <h2 id="focusTitle" style="margin:0;font-size:clamp(1.1rem,2vw,1.4rem);font-weight:400;text-transform:uppercase;letter-spacing:-0.015em;"></h2>
+          <div id="focusDate" class="m muted" style="margin-top:6px;"></div>
+          <p id="focusDesc" class="video-desc muted"></p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:18px;">
+          <a id="focusYtLink" href="https://www.youtube.com/@EEEC_ATLANTA" target="_blank" rel="noopener noreferrer" class="m muted u-link">YOUTUBE ↗</a>
+          <button type="button" id="shareFocusBtn" onclick="shareFocusedVideo()" class="m muted u-link" data-i18n="share_short">SHARE</button>
+          <button type="button" onclick="stepFocus(-1)" class="m u-link" data-i18n="prev">← PREV</button>
+          <button type="button" onclick="stepFocus(1)" class="m u-link" data-i18n="next">NEXT →</button>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding-top:14px;border-top:1px solid var(--line);" class="m muted">
+      <span>@EEEC_ATLANTA</span>
+      <div style="display:flex;gap:18px;">
+        <button type="button" onclick="openDrawer('prayer')" class="m u-link" data-i18n="prayer">PRAYER</button>
+        <button type="button" onclick="openGiveModal()" class="m u-link" data-i18n="give">GIVE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPLIT GIVE VIEW (ON-SITE STRIPE APPLE PAY + GOOGLE PAY + CARD | ZELLE QR BARCODE) -->
+  <div id="giveOverlay" class="give-overlay" role="dialog" aria-modal="true" aria-labelledby="giveModalHeading">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);gap:12px;">
+      <span style="display:inline-flex;align-items:center;gap:9px;">
+        <img src="./logo.png" alt="" class="eeeca-logo" style="height:24px;" width="21" height="24" />
+        <span id="giveModalHeading" class="m" data-i18n="give_hdr">GIVE</span>
+      </span>
+      <button type="button" onclick="closeGiveModal()" class="m" data-i18n="close_x">CLOSE ×</button>
+    </div>
+
+    <div id="giveShell" class="give-shell"></div>
+
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--line);" class="m muted">
+      <span>EEECA · ATLANTA</span>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span id="giveModeLabel">STRIPE & ZELLE</span>
+        <button type="button" onclick="toggleGiveConfig()" class="m u-link" data-i18n="cfg_btn">CONFIG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLE PAY / GOOGLE PAY POP-UP SHEET (MOCK MODE) -->
+  <div id="walletScrim" class="wallet-scrim" onclick="closeWalletSheet()"></div>
+  <div id="walletSheet" class="wallet-sheet" role="dialog" aria-modal="true" aria-label="Express Checkout"></div>
+
+  <!-- SLIDE-OVER DRAWER (VISIT / SERVE / PRAYER) -->
+  <div id="scrim" class="scrim" onclick="closeDrawer()"></div>
+  <aside id="drawer" class="drawer" role="dialog" aria-modal="true">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;margin-bottom:24px;border-bottom:1px solid var(--line);">
+        <span id="drawerTitle" class="m">VISIT</span>
+        <button type="button" onclick="closeDrawer()" class="m" data-i18n="close_x">CLOSE ×</button>
+      </div>
+      <div id="drawerBody"></div>
+    </div>
+    <div style="padding-top:16px;margin-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;" class="m muted">
+      <span>EEECA.ORG</span>
+      <span>SUN 10:30 AM</span>
+    </div>
+  </aside>
+
+  <script>
+    /*__EEECA_CONFIG__*/
+    let VIDEOS = [
+      { id: "PpeGf63CmnA", cat: "worship", iso: "2026-12-27", dow: 0, date: "SUN · DEC 27, 2026", title: "EEEC Atlanta Christmas Worship Sunday 12/27/2026", desc: "" },
+      { id: "54gVf81r9ns", cat: "worship", iso: "2026-12-27", dow: 0, date: "SUN · DEC 27, 2026", title: "EEEC Atlanta Christmas Worship Sunday 12/27/2026", desc: "" },
+      { id: "vUW3kXhnGik", cat: "worship", iso: "2026-12-25", dow: 5, date: "FRI · DEC 25, 2026", title: "EEEC Atlanta Christmas Worship Friday 12/25/2026", desc: "" },
+      { id: "NsCejLAcYUU", cat: "conference", iso: "2026-12-20", dow: 0, date: "SUN · DEC 20, 2026", title: "EEEC Atlanta Conference Sunday 12/20/2026", desc: "" },
+      { id: "wD3IIwstqv4", cat: "conference", iso: "2026-12-20", dow: 0, date: "SUN · DEC 20, 2026", title: "EEEC Atlanta Conference Sunday 12/20/2026", desc: "" },
+      { id: "Io79ZHPdOXk", cat: "conference", iso: "2026-12-19", dow: 6, date: "SAT · DEC 19, 2026", title: "EEEC Atlanta Conference Saturday 12/19/2026", desc: "" },
+      { id: "AKriT9TFJVw", cat: "conference", iso: "2026-12-18", dow: 5, date: "FRI · DEC 18, 2026", title: "EEEC Atlanta Conference Friday 12/18/2026", desc: "" },
+      { id: "KHBst4NeRtA", cat: "conference", iso: "2026-12-18", dow: 5, date: "FRI · DEC 18, 2026", title: "EEEC Atlanta Conference Friday 12/18/2026", desc: "" },
+      { id: "a_L7Mn3zNfo", cat: "sunday", iso: "2026-12-06", dow: 0, date: "SUN · DEC 06, 2026", title: "EEEC Atlanta Sunday Service 12/06/2026", desc: "" },
+      { id: "DBzNCnC8i5c", cat: "sunday", iso: "2026-12-06", dow: 0, date: "SUN · DEC 06, 2026", title: "EEEC Atlanta Sunday Service 12/06/2026", desc: "" },
+      { id: "OTpR4PyrRbs", cat: "sunday", iso: "2026-11-22", dow: 0, date: "SUN · NOV 22, 2026", title: "EEEC Atlanta Sunday Service 11/22/2026", desc: "" },
+      { id: "tuveC3MyBsU", cat: "sunday", iso: "2026-11-15", dow: 0, date: "SUN · NOV 15, 2026", title: "EEEC Atlanta Sunday Service 11/15/2026", desc: "" },
+      { id: "irzlxZ6hCdY", cat: "sunday", iso: "2026-11-08", dow: 0, date: "SUN · NOV 08, 2026", title: "EEEC Atlanta Sunday Service 11/08/2026", desc: "" },
+      { id: "8CXaIvZrJUc", cat: "sunday", iso: "2026-11-08", dow: 0, date: "SUN · NOV 08, 2026", title: "EEEC Atlanta Sunday Service 11/08/2026", desc: "" },
+      { id: "54Qs9zukYNI", cat: "worship", iso: "2026-10-31", dow: 6, date: "SAT · OCT 31, 2026", title: "ጌታ ልመጣ ቀርበዋል | @EEEC_ATLANTA | Choir/singer/Preacher", desc: "" }
+    ];
+
+    const DAYS_AM = ["እሑድ", "ሰኞ", "ማክሰኞ", "ረቡዕ", "ሐሙስ", "ዓርብ", "ቅዳሜ"];
+
+    const MINISTRIES = [
+      { n: "01", en: "Hospitality Team", am: "የእንግዳ ተቀባይ ቡድን", v: "Romans 15:7", vam: "ሮሜ 15:7", d: "Greet, usher, and welcome every guest.", dam: "እንግዶችን በፍቅር በመቀበል ሞቅ ያለ አቀባበል ማድረግ።" },
+      { n: "02", en: "Children's Ministry", am: "የሕፃናት አገልግሎት", v: "Matthew 19:14", vam: "ማቴዎስ 19:14", d: "Teach and care for children in Christ’s love.", dam: "ሕፃናትን በእምነት ማስተማር እና መንከባከብ።" },
+      { n: "03", en: "Youth Ministry", am: "የወጣቶች አገልግሎት", v: "1 Timothy 4:12", vam: "1 ጢሞቴዎስ 4:12", d: "Bi-weekly Saturday fellowship and discipleship.", dam: "በየሁለት ሳምንቱ ቅዳሜ የወጣቶች ኅብረት እና የቃል ትምህርት።" },
+      { n: "04", en: "Worship & Music", am: "የመዝሙርና አምልኮ ቡድን", v: "Psalm 96:1", vam: "መዝሙር 96:1", d: "Lead the congregation in mezmur and praise.", dam: "ጉባኤውን በመዝሙርና በአምልኮ ወደ እግዚአብሔር ፊት መምራት።" },
+      { n: "05", en: "Prayer Ministry", am: "የጸሎት አገልግሎት", v: "1 Thess. 5:17", vam: "1 ተሰሎንቄ 5:17", d: "Stand in intercession for our church and city.", dam: "ለቤተ ክርስቲያናችን እና ለከተማችን በምልጃ ጸሎት መቆም።" },
+      { n: "06", en: "Outreach & Evangelism", am: "የወንጌል ስርጭትና ተልዕኮ", v: "Matthew 28:19", vam: "ማቴዎስ 28:19", d: "Share the Gospel through local and global outreach.", dam: "የምሥራቹን ቃል በአካባቢ እና በዓለም አቀፍ ተልዕኮ ማካፈል።" },
+      { n: "07", en: "Media & Tech Team", am: "የሚዲያና ቴክኖሎጂ ቡድን", v: "Romans 10:17", vam: "ሮሜ 10:17", d: "Sound, visuals, livestream, and digital tools.", dam: "የድምፅ፣ የምስል፣ የቀጥታ ስርጭት እና የሚዲያ አገልግሎት።" },
+      { n: "08", en: "Service & Care", am: "የእርዳታና እንክብካቤ አገልግሎት", v: "Galatians 5:13", vam: "ገላትያ 5:13", d: "Meals, visiting the sick, and caring for needs.", dam: "የታመሙትን መጠየቅ እና የተቸገሩትን በትሕትና መርዳት።" }
+    ];
+
+    const BELIEFS = [
+      { n: "01", en: "Jesus Christ at the Center", am: "ኢየሱስ ክርስቶስ ማዕከላችን ነው", b: "Jesus Christ is the Son of God, the only way to salvation, and the source of true hope.", bam: "ኢየሱስ ክርስቶስ የእግዚአብሔር ልጅ፣ ብቸኛው የድነት መንገድ እና እውነተኛ ተስፋ ነው።" },
+      { n: "02", en: "Authority of Scripture", am: "የመጽሐፍ ቅዱስ ሥልጣን", b: "We uphold the Bible as the inspired, infallible Word of God for faith and daily life.", bam: "መጽሐፍ ቅዱስ በእግዚአብሔር መንፈስ የተጻፈ እንከን የለሽ የእግዚአብሔር ቃል ነው።" },
+      { n: "03", en: "Salvation by Faith", am: "በእምነት የሚገኝ ድነት", b: "Salvation is God’s gift, received by grace through faith in Jesus Christ alone.", bam: "ድነት በሥራ ሳይሆን በኢየሱስ ክርስቶስ በማመን በጸጋ ብቻ የሚገኝ የእግዚአብሔር ስጦታ ነው።" },
+      { n: "04", en: "Making Disciples", am: "ደቀ መዛሙርት ማፍራት", b: "Helping people know Jesus personally, grow in faith, and live as devoted disciples.", bam: "ሰዎች ኢየሱስን በግል እንዲያውቁና ታማኝ ደቀ መዛሙርት ሆነው እንዲያድጉ ማገዝ።" },
+      { n: "05", en: "Loving & Serving Others", am: "ሌሎችን መውደድ እና ማገልገል", b: "Demonstrating Christ’s love through service, compassion, and outreach.", bam: "የክርስቶስን ፍቅር በአገልግሎት፣ በርኅራኄ እና በወንጌል ተልዕኮ መግለጥ።" },
+      { n: "06", en: "Transforming Lives", am: "ሕይወትን የሚለውጥ ወንጌል", b: "The Gospel changes hearts, renews minds, and restores relationship with God.", bam: "ወንጌል ልብን ይለውጣል፣ አእምሮን ያድሳል፣ ከእግዚአብሔር ጋር ያስታርቃል።" },
+      { n: "07", en: "Community & Fellowship", am: "ኅብረት እና ቤተሰባዊነት", b: "Authentic relationships where believers encourage and build one another up in love.", bam: "አማኞች እርስ በርሳቸው የሚበረታቱበት እና በፍቅር የሚታነጹበት እውነተኛ ኅብረት።" },
+      { n: "08", en: "Mission to the World", am: "ለዓለም የተሰጠ ተልዕኮ", b: "Called to share the Good News with all people, impacting families and nations.", bam: "የምሥራቹን ቃል ለሁሉም ሕዝቦች በማድረስ ቤተሰቦችንና አሕዛብን መባረክ።" }
+    ];
+
+    const FAQS = [
+      { q: "What time is Sunday service?", qam: "የእሑድ አገልግሎት በስንት ሰዓት ነው?", a: "Every Sunday from 10:30 AM to 1:00 PM (Atlanta time) at 4528 Rockbridge Rd SW, Stone Mountain, GA 30083.", aam: "ዘወትር እሑድ ከጠዋቱ 10:30 AM እስከ 1:00 PM (የአትላንታ ሰዓት) በ4528 Rockbridge Rd SW, Stone Mountain, GA 30083።" },
+      { q: "Is there a youth program?", qam: "የወጣቶች መርሐ ግብር አለ?", a: "Yes — we gather bi-weekly on Saturdays (11:00 AM – 1:00 PM) for fellowship and Bible study.", aam: "አዎ — በየሁለት ሳምንቱ ቅዳሜ (11:00 AM – 1:00 PM) ለኅብረትና ለመጽሐፍ ቅዱስ ጥናት እንሰበሰባለን።" },
+      { q: "How can I join EEECA?", qam: "አባል መሆን እንዴት እችላለሁ?", a: "Join us on Sunday and speak with church leadership in person, or leave your phone number under Serve or Prayer.", aam: "በእሑድ አገልግሎታችን ላይ በመገኘት የቤተ ክርስቲያኑን መሪዎች ያነጋግሩ ወይም ስልክ ቁጥርዎን እዚህ ይተውልን።" },
+      { q: "Can I serve in a ministry?", qam: "በአገልግሎት ዘርፍ መሳተፍ እችላለሁ?", a: "Yes — open the Serve tab above and select any team. No email is required.", aam: "አዎ — ከላይ ያለውን የአገልግሎት ዝርዝር በመክፈት የሚፈልጉትን ቡድን ይምረጡ። ኢሜይል አያስፈልግም።" }
+    ];
+
+    const T = {
+      en: {
+        p_sunday: "SUNDAY", p_watch: "WATCH", p_church: "CHURCH", give: "GIVE",
+        church_full: "EBENEZER ETHIOPIAN EVANGELICAL CHURCH · ATLANTA",
+        crest_verse: "“O earth, earth, earth, hear the word of the LORD.”",
+        crest_ref: "JEREMIAH 22:29",
+        live_banner: "SUNDAY SERVICE IS LIVE NOW",
+        tap_watch_live: "WATCH NOW ▶",
+        last_week: "LATEST SUNDAY SERVICE", upcoming: "UPCOMING SERVICE",
+        play: "PLAY", loading: "LOADING...", pt1: "PART 1", pt2: "PART 2",
+        share_btn: "SHARE (WHATSAPP / TEXT)", share_short: "SHARE", copied_link: "LINK COPIED ✓",
+        live_now: "LIVE NOW", today: "TODAY", tomorrow: "TOMORROW", next_sun: "NEXT SUNDAY",
+        d: "DAYS", h: "HRS", min: "MIN", s: "SEC",
+        time_lbl: "SUNDAY", time_val: "10:30 AM – 1:00 PM EST", youth_lbl: "YOUTH", youth_val: "Bi-Weekly Saturdays · 11 AM",
+        addr_lbl: "ADDRESS", open_maps: "OPEN DIRECTIONS (MAPS)", plan_visit: "VISIT INFO", prayer: "PRAYER",
+        goto_watch: "WATCH MORE SERVICES →", goto_church: "ABOUT · SERVE · CONTACT →",
+        f_all: "ALL", f_sun: "SUNDAY", f_conf: "CONFERENCE", f_mez: "WORSHIP",
+        ct_about: "ABOUT & BELIEFS", ct_serve: "SERVE (08)", ct_faq: "FAQ", ct_contact: "VISIT & CONTACT",
+        back_grid: "← BACK", prev: "← PREV", next: "NEXT →", close_x: "CLOSE ×",
+        mission: "MISSION", mission_txt: "Share the love and message of Jesus Christ, bringing people into a personal relationship with Him—making disciples and serving our city.",
+        vision: "VISION", vision_txt: "See lives transformed by the Gospel—experiencing a deep connection with God, growing in faith, and boldly sharing Christ’s hope.",
+        beliefs_hdr: "CORE BELIEFS (08)", join: "JOIN →",
+        email_church: "EMAIL CHURCH (info@eeeca.org)",
+        give_hdr: "GIVE", visit_hdr: "VISIT", serve_hdr: "SERVE", prayer_hdr: "PRAYER",
+        give_online_hdr: "APPLE PAY, GOOGLE PAY OR CARD",
+        give_sub: "Give right here on this page — no extra app needed.",
+        funds: { TITHE: "TITHE", OFFERING: "OFFERING", MISSIONS: "MISSIONS", BUILDING: "BUILDING" },
+        freqs: { "ONE-TIME": "ONE-TIME", MONTHLY: "MONTHLY" },
+        or_card: "OR CARD", card_num: "CARD NUMBER", card_exp: "MM / YY", card_cvc: "CVC",
+        pay_now: "GIVE",
+        processing: "PROCESSING...",
+        mock_note: "Mock Test Mode — stays on site with interactive Apple Pay, Google Pay & Card pop-ups (no real charge). Add Stripe keys anytime to process live.",
+        live_note: "Securely processed on this page by Stripe (Apple Pay, Google Pay, Card & Bank).",
+        test_note: "Stripe Test Mode active — real Stripe Express Checkout & Apple Pay sheet, zero real charges.",
+        wallet_mock_badge: "TEST / MOCK MODE · NO CHARGE",
+        wallet_pay_to: "PAY TO",
+        wallet_card: "CARD",
+        wallet_fund: "DESIGNATION",
+        wallet_total: "TOTAL",
+        wallet_confirm_apple: "Pay with Face ID (Mock)",
+        wallet_confirm_google: "Pay Now (Mock)",
+        wallet_cancel: "Cancel",
+        receipt_hdr: "GIFT CONFIRMED",
+        receipt_mock_hdr: "MOCK GIFT CONFIRMED · NO REAL CHARGE",
+        give_again: "GIVE AGAIN",
+        cfg_hdr: "GIVING CONFIG",
+        cfg_sub: "Zelle email updates immediately for preview. Stripe keys are configured securely on Cloudflare when ready to go live.",
+        cfg_save: "SAVE",
+        cfg_reset: "RESET",
+        cfg_btn: "CONFIG",
+        zelle_hdr: "ZELLE (NO FEES)", zelle_sub: "Scan with your banking app",
+        zelle_qr_note: "ZELLE QR BARCODE",
+        zelle_email_lbl: "ZELLE EMAIL OR PHONE",
+        zelle_steps: ["1. Open your bank app & tap Zelle", "2. Scan the QR barcode above", "3. Confirm EEECA Atlanta & send"],
+        zelle_copy: "COPY ZELLE", zelle_copied: "COPIED ✓",
+        done: "DONE", thanks: "Thank You",
+        lbl_name: "NAME", lbl_phone: "PHONE NUMBER", lbl_ministry: "MINISTRY TEAM",
+        lbl_prayer: "PRAYER REQUEST", opt_hint: "(OPTIONAL)",
+        submit_serve: "SEND", serve_ok: "Thank you. A ministry leader will call or text you soon.",
+        send_prayer: "SEND PRAYER", prayer_ok: "Received. Our prayer team is praying for you."
+      },
+      am: {
+        p_sunday: "እሑድ", p_watch: "ቪዲዮዎች", p_church: "ቤተ ክርስቲያን", give: "መስጠት",
+        church_full: "አቤኔዘር የኢትዮጵያ ወንጌላዊት ቤተ ክርስቲያን · አትላንታ",
+        crest_verse: "“ምድር ሆይ፥ ምድር ሆይ፥ ምድር ሆይ፥ የእግዚአብሔርን ቃል ስሚ።”",
+        crest_ref: "ትንቢተ ኤርምያስ 22:29",
+        live_banner: "የእሑድ አገልግሎት በቀጥታ ላይ ነው",
+        tap_watch_live: "አሁን ተመልከት ▶",
+        last_week: "የቅርብ ጊዜ የእሑድ አገልግሎት", upcoming: "የሚመጣው አገልግሎት",
+        play: "አጫውት", loading: "በመጫን ላይ...", pt1: "ክፍል 1", pt2: "ክፍል 2",
+        share_btn: "አጋራ (WhatsApp / መልእክት)", share_short: "አጋራ", copied_link: "ተቀድቷል ✓",
+        live_now: "በቀጥታ ላይ", today: "ዛሬ", tomorrow: "ነገ", next_sun: "ቀጣዩ እሑድ",
+        d: "ቀናት", h: "ሰዓት", min: "ደቂቃ", s: "ሰከንድ",
+        time_lbl: "እሑድ", time_val: "10:30 AM – 1:00 PM EST", youth_lbl: "ወጣቶች", youth_val: "በየሁለት ሳምንቱ ቅዳሜ · 11 AM",
+        addr_lbl: "አድራሻ", open_maps: "አቅጣጫ ክፈት (Google Maps)", plan_visit: "የጉብኝት መረጃ", prayer: "ጸሎት",
+        goto_watch: "ተጨማሪ አገልግሎቶችን ይመልከቱ →", goto_church: "ስለ እኛ · አገልግሎት · አድራሻ →",
+        f_all: "ሁሉም", f_sun: "እሑድ", f_conf: "ኮንፈረንስ", f_mez: "መዝሙር",
+        ct_about: "ስለ እኛ እና እምነት", ct_serve: "አገልግሎት (08)", ct_faq: "ጥያቄዎች", ct_contact: "አድራሻ እና ግንኙነት",
+        back_grid: "← ተመለስ", prev: "← ቀዳሚ", next: "ቀጣይ →", close_x: "ዝጋ ×",
+        mission: "ተልዕኳችን", mission_txt: "የኢየሱስ ክርስቶስን ፍቅር እና ወንጌል ማድረስ፣ ደቀ መዛሙርት ማፍራት እና ማኅበረሰባችንን ማገል።",
+        vision: "ራዕያችን", vision_txt: "በወንጌል የተለወጡ ሕይወቶችን ማየት—ከእግዚአብሔር ጋር ጥልቅ ግንኙነት ፈጥረው በእምነት እንዲያድጉ ማብቃት።",
+        beliefs_hdr: "መሠረታዊ እምነቶቻችን (08)", join: "ተቀላቀል →",
+        email_church: "ኢሜይል ላክ (info@eeeca.org)",
+        give_hdr: "መስጠት", visit_hdr: "ጉብኝት", serve_hdr: "አገልግሎት", prayer_hdr: "ጸሎት",
+        give_online_hdr: "Apple Pay፣ Google Pay ወይም ካርድ",
+        give_sub: "ተጨማሪ መተግበሪያ ሳያስፈልግ በዚህ ገጽ ላይ በቀጥታ ይስጡ።",
+        funds: { TITHE: "አሥራት", OFFERING: "መባ", MISSIONS: "ተልዕኮ", BUILDING: "ሕንፃ" },
+        freqs: { "ONE-TIME": "አንድ ጊዜ", MONTHLY: "ወርሃዊ" },
+        or_card: "ወይም ካርድ", card_num: "የካርድ ቁጥር", card_exp: "ወር / ዓመት", card_cvc: "CVC",
+        pay_now: "ስጥ",
+        processing: "በማስኬድ ላይ...",
+        mock_note: "የሙከራ ሁነታ — Apple Pay፣ Google Pay እና ካርድ በዚህ ገጽ ይሠራሉ (ምንም ክፍያ አይቆረጥም)። ዝግጁ ሲሆኑ የStripe ቁልፍ ይገባል።",
+        live_note: "በStripe በዚህ ገጽ ላይ በደህንነት ይከፈላል (Apple Pay፣ Google Pay፣ ካርድ እና ባንክ)።",
+        test_note: "የStripe ሙከራ ሁነታ — ምንም እውነተኛ ክፍያ አይቆረጥም።",
+        wallet_mock_badge: "የሙከራ ሁነታ · ምንም ክፍያ የለም",
+        wallet_pay_to: "ተቀባይ",
+        wallet_card: "ካርድ",
+        wallet_fund: "ዓይነት",
+        wallet_total: "ጠቅላላ",
+        wallet_confirm_apple: "በFace ID አረጋግጥ (ሙከራ)",
+        wallet_confirm_google: "አሁን ክፈል (ሙከራ)",
+        wallet_cancel: "ተው",
+        receipt_hdr: "ስጦታዎ ተረጋግጧል",
+        receipt_mock_hdr: "የሙከራ ማረጋገጫ · ምንም ክፍያ አልተቆረጠም",
+        give_again: "እንደገና ስጥ",
+        cfg_hdr: "የመስጠት ቅንብር",
+        cfg_sub: "የZelle አድራሻ እዚህ ይቀየራል። የStripe ቁልፎች በCloudflare በደህንነት ይቀመጣሉ።",
+        cfg_save: "አስቀምጥ",
+        cfg_reset: "መልስ",
+        cfg_btn: "ቅንብር",
+        zelle_hdr: "ZELLE (ያለ ክፍያ ቅናሽ)", zelle_sub: "በባንክ መተግበሪያዎ ይቃኙ",
+        zelle_qr_note: "ZELLE QR ኮድ",
+        zelle_email_lbl: "የZELLE ኢሜይል ወይም ስልክ",
+        zelle_steps: ["1. የባንክ መተግበሪያ ከፍተው Zelle ይጫኑ", "2. ከላይ ያለውን QR ኮድ ይቃኙ", "3. EEECA Atlanta መሆኑን አረጋግጠው ይላኩ"],
+        zelle_copy: "ZELLE ቅዳ", zelle_copied: "ተቀድቷል ✓",
+        done: "ጨርስ", thanks: "እናመሰግናለን",
+        lbl_name: "ስም", lbl_phone: "ስልክ ቁጥር", lbl_ministry: "የአገልግሎት ቡድን",
+        lbl_prayer: "የጸሎት ጥያቄ", opt_hint: "(አማራጭ)",
+        submit_serve: "ላክ", serve_ok: "እናመሰግናለን። የአገልግሎት መሪ በቅርቡ ይገናኝዎታል።",
+        send_prayer: "ጸሎት ላክ", prayer_ok: "ደርሶናል። የጸሎት ቡድናችን ከእርስዎ ጋር ይጸልያል።"
+      }
+    };
+
+    let lang = "en";
+    try { if (localStorage.getItem("eeeca_lang") === "am") lang = "am"; } catch (_) {}
+    const TEXT_CYCLE = [0, 1, 2, -2, -1];
+    const TEXT_META = {
+      0:    { cls: "",        label: "A",   desc: "Normal" },
+      1:    { cls: "text-1",  label: "A+",  desc: "Larger" },
+      2:    { cls: "text-2",  label: "A++", desc: "Largest & Bold" },
+      "-2": { cls: "text-m2", label: "A−−", desc: "Smallest" },
+      "-1": { cls: "text-m1", label: "A−",  desc: "Smaller" }
+    };
+    let textLevel = 0;
+    try {
+      const raw = localStorage.getItem("eeeca_text_level");
+      if (raw !== null) {
+        const s = Number(raw);
+        if (TEXT_CYCLE.includes(s)) textLevel = s;
+        else if (s === 3) textLevel = 2;
+      }
+    } catch (_) {}
+
+    let page = "sunday", sundayPart = 0, sundayPlaying = false;
+    let filter = "all", churchTab = "about";
+    let openBelief = "01", openFaq = 0, focusIdx = -1;
+    let give = { fund: "TITHE", freq: "ONE-TIME", amt: 50 }, drawerType = null, drawerPreset = "";
+    let cachedSun = null;
+    const cd = { d: document.getElementById("cdD"), h: document.getElementById("cdH"), m: document.getElementById("cdM"), s: document.getElementById("cdS") };
+    const lastCd = { d: "", h: "", m: "", s: "" };
+
+    function t(k) { return T[lang][k] ?? T.en[k] ?? k; }
+
+    function applyTextSize() {
+      const root = document.documentElement;
+      root.classList.remove("text-m2", "text-m1", "text-1", "text-2");
+      const meta = TEXT_META[textLevel] || TEXT_META[0];
+      if (meta.cls) root.classList.add(meta.cls);
+      const btn = document.getElementById("textSizeBtn");
+      if (btn) {
+        btn.textContent = meta.label;
+        btn.setAttribute("aria-label", "Text size: " + meta.desc);
+        btn.title = "Text size: " + meta.desc;
+      }
+      try { localStorage.setItem("eeeca_text_level", String(textLevel)); } catch (_) {}
+    }
+    function cycleTextSize() {
+      const idx = TEXT_CYCLE.indexOf(textLevel);
+      textLevel = TEXT_CYCLE[(idx + 1) % TEXT_CYCLE.length];
+      applyTextSize();
+    }
+
+    function makeIframe(id, title) {
+      const p = new URLSearchParams({ autoplay: "1", rel: "0", playsinline: "1", enablejsapi: "1" });
+      if (location.protocol.startsWith("http")) p.set("origin", location.origin);
+      const el = document.createElement("iframe");
+      el.src = "https://www.youtube.com/embed/" + id + "?" + p.toString();
+      el.title = title;
+      el.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      el.referrerPolicy = "strict-origin-when-cross-origin";
+      el.allowFullscreen = true;
+      el.addEventListener("load", () => el.classList.add("ready"), { once: true });
+      return el;
+    }
+
+    async function syncLiveYouTube() {
+      if (location.protocol === "file:") return;
+      try {
+        const res = await fetch("/api/videos");
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.videos) && data.videos.length > 0) {
+          VIDEOS = data.videos;
+          if (!sundayPlaying) renderSundayPlayer();
+          renderWatchGrid();
+          updateFilterCounts();
+        }
+      } catch (_) {}
+    }
+
+    function updateFilterCounts() { document.getElementById("filterAllBtn").textContent = t("f_all") + " (" + VIDEOS.length + ")"; }
+
+    function goPage(next, skipHash) {
+      if (!["sunday", "watch", "church"].includes(next)) next = "sunday";
+      if (page === "sunday" && next !== "sunday" && sundayPlaying) { sundayPlaying = false; renderSundayPlayer(); }
+      page = next;
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + page));
+      document.querySelectorAll(".page-tab").forEach(b => b.classList.toggle("active", b.dataset.page === page));
+      if (!skipHash) history.replaceState(null, "", "#" + page);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function toggleLang() { setLang(lang === "en" ? "am" : "en"); }
+    function setLang(next) {
+      lang = next;
+      try { localStorage.setItem("eeeca_lang", lang); } catch (_) {}
+      document.documentElement.lang = lang;
+      document.getElementById("langBtn").textContent = lang === "en" ? "አማርኛ" : "English";
+      document.getElementById("brandText").textContent = lang === "am" ? "አቤኔዘር" : "EEECA";
+      document.getElementById("liveBannerTxt").textContent = t("live_banner");
+      document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; if (T[lang][k] !== undefined) el.textContent = T[lang][k]; });
+      updateFilterCounts();
+      renderSundayPlayer();
+      renderWatchGrid();
+      renderChurch();
+      refreshNextSunday();
+      if (document.getElementById("giveOverlay").classList.contains("open")) renderGiveModal();
+      if (drawerType && document.getElementById("drawer").classList.contains("open")) openDrawer(drawerType, drawerPreset);
+    }
+    function toggleTheme() { document.documentElement.classList.toggle("dark"); if (typeof syncStripeTheme === "function") syncStripeTheme(); }
+
+    function esc(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function formatVideoDate(v) {
+      if (!v) return "";
+      const raw = v.date || "";
+      if (lang === "am" && typeof v.dow === "number" && v.dow >= 0 && v.dow <= 6) {
+        const idx = raw.indexOf("·");
+        const rest = idx !== -1 ? raw.slice(idx + 1).trim() : raw;
+        return DAYS_AM[v.dow] + " · " + rest;
+      }
+      return raw;
+    }
+
+    // Always pick the most recent actual Sunday service (and any parts from that exact same Sunday date)
+    function getSundayParts() {
+      const firstSun = VIDEOS.find(v => v.dow === 0 || /\bsunday\b/i.test(v.title)) || VIDEOS[0];
+      if (!firstSun) return [];
+      const key = firstSun.iso || firstSun.date;
+      return VIDEOS.filter(v => (v.iso || v.date) === key);
+    }
+
+    function renderSundayPlayer() {
+      const parts = getSundayParts();
+      if (!parts.length) return;
+      const hasTwo = parts.length > 1;
+      if (sundayPart >= parts.length) sundayPart = 0;
+      const v = parts[sundayPart] || parts[0];
+      document.getElementById("sundayVideoTitle").textContent = v.title;
+      document.getElementById("sundayVideoDate").textContent = formatVideoDate(v);
+      const descEl = document.getElementById("sundayVideoDesc");
+      if (v.desc) { descEl.textContent = v.desc; descEl.classList.add("show"); }
+      else { descEl.textContent = ""; descEl.classList.remove("show"); }
+
+      const p1 = document.getElementById("pt1Btn"), p2 = document.getElementById("pt2Btn");
+      p1.style.display = hasTwo ? "inline" : "none";
+      p2.style.display = hasTwo ? "inline" : "none";
+      p1.textContent = t("pt1"); p2.textContent = t("pt2");
+      p1.className = "m " + (sundayPart === 0 ? "u-link" : "muted");
+      p2.className = "m " + (sundayPart === 1 ? "u-link" : "muted");
+
+      const host = document.getElementById("sundayPlayer");
+      host.innerHTML = '<button type="button" class="vposter" onclick="playSunday()" aria-label="' + esc(t("play")) + '"><img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="' + esc(v.title) + '" decoding="async"/><span class="vpill m"><svg width="10" height="11" viewBox="0 0 11 12" fill="currentColor"><polygon points="0,0 11,6 0,12"/></svg><span id="sunPill">' + esc(t("play")) + '</span></span></button>';
+      if (sundayPlaying) {
+        const pill = document.getElementById("sunPill");
+        if (pill) pill.textContent = t("loading");
+        host.appendChild(makeIframe(v.id, v.title));
+      }
+    }
+    function playSunday() {
+      sundayPlaying = true;
+      const parts = getSundayParts();
+      const v = parts[sundayPart] || parts[0];
+      if (!v) return;
+      const pill = document.getElementById("sunPill");
+      if (pill) pill.textContent = t("loading");
+      const host = document.getElementById("sundayPlayer");
+      const old = host.querySelector("iframe");
+      if (old) old.remove();
+      host.appendChild(makeIframe(v.id, v.title));
+    }
+    function selectSundayPart(idx) { sundayPart = idx; renderSundayPlayer(); }
+
+    function shareVideo(v, btnEl) {
+      if (!v) return;
+      const url = "https://www.youtube.com/watch?v=" + v.id;
+      const text = v.title + " — Ebenezer Ethiopian Evangelical Church Atlanta (EEECA.org)";
+      if (navigator.share) { navigator.share({ title: v.title, text: text, url: url }).catch(() => {}); return; }
+      window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url), "_blank", "noopener,noreferrer");
+      if (btnEl) { const prev = btnEl.textContent; btnEl.textContent = t("copied_link"); setTimeout(() => { btnEl.textContent = prev; }, 2000); }
+    }
+    function shareCurrentSunday() { const parts = getSundayParts(); shareVideo(parts[sundayPart] || parts[0], document.getElementById("shareSundayBtn")); }
+    function shareFocusedVideo() { const list = filteredVideos(); if (list[focusIdx]) shareVideo(list[focusIdx], document.getElementById("shareFocusBtn")); }
+
+    function computeNextSunday() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).formatToParts(now);
+      const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+      const dow = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[map.weekday];
+      const h = Number(map.hour === "24" ? 0 : map.hour), m = Number(map.minute), s = Number(map.second);
+      const mins = h * 60 + m;
+      const isLive = dow === 0 && mins >= 630 && mins < 780;
+      let days = (7 - dow) % 7;
+      if (dow === 0 && mins >= 630) days = 7;
+      let diff = days * 86400 + (37800 - (h * 3600 + m * 60 + s));
+      if (diff < 0) diff += 604800;
+      const targetMs = now.getTime() + diff * 1000;
+      const targetDt = new Date(targetMs);
+      const dateStr = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric", year: "numeric" }).format(targetDt);
+      const tzParts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", timeZoneName: "short" }).formatToParts(targetDt);
+      const tz = (tzParts.find(p => p.type === "timeZoneName") || {}).value || "EST";
+      cachedSun = { isLive, targetMs, dateStr, tz, isToday: days === 0, isTomorrow: days === 1 };
+    }
+    function refreshNextSunday() {
+      computeNextSunday();
+      document.getElementById("liveDot").classList.toggle("live", cachedSun.isLive);
+      document.getElementById("liveBanner").classList.toggle("show", cachedSun.isLive);
+      const badge = cachedSun.isLive ? t("live_now") : (cachedSun.isToday ? t("today") : (cachedSun.isTomorrow ? t("tomorrow") : t("next_sun")));
+      document.getElementById("liveLabel").textContent = badge;
+      document.getElementById("nextDateLine").textContent = (lang === "am" ? "እሑድ · " + cachedSun.dateStr.replace(/^Sun,\s*/i, "") : cachedSun.dateStr) + " · 10:30 AM " + cachedSun.tz;
+      document.querySelectorAll("[data-i18n='time_val']").forEach(el => { el.textContent = "10:30 AM – 1:00 PM " + cachedSun.tz; });
+      const cy = document.getElementById("copyYear");
+      if (cy) cy.textContent = String(new Date().getFullYear());
+    }
+    function tick() {
+      if (!cachedSun) refreshNextSunday();
+      const sec = Math.max(0, Math.floor((cachedSun.targetMs - Date.now()) / 1000));
+      if (sec === 0) refreshNextSunday();
+      const vals = { d: String(Math.floor(sec / 86400)).padStart(2, "0"), h: String(Math.floor((sec % 86400) / 3600)).padStart(2, "0"), m: String(Math.floor((sec % 3600) / 60)).padStart(2, "0"), s: String(sec % 60).padStart(2, "0") };
+      for (const k of ["d", "h", "m", "s"]) { if (vals[k] !== lastCd[k]) { cd[k].textContent = vals[k]; lastCd[k] = vals[k]; } }
+    }
+
+    function filteredVideos() { return filter === "all" ? VIDEOS : VIDEOS.filter(v => v.cat === filter); }
+    function renderWatchGrid() {
+      const list = filteredVideos();
+      document.getElementById("watchGrid").innerHTML = list.map((v, idx) => {
+        const num = String(idx + 1).padStart(2, "0");
+        return '<button type="button" class="ytile" onclick="openFocus(' + idx + ')"><div class="ytile-thumb"><img src="https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg" alt="' + esc(v.title) + '" loading="lazy" decoding="async"/></div><div class="ytile-meta m muted"><span>' + num + '</span><span>' + esc(formatVideoDate(v)) + '</span></div><div class="ytile-title">' + esc(v.title) + '</div></button>';
+      }).join("");
+    }
+    function setFilter(f) { filter = f; document.querySelectorAll("[data-f]").forEach(b => b.classList.toggle("active", b.dataset.f === f)); renderWatchGrid(); }
+
+    function openFocus(idx) {
+      const list = filteredVideos();
+      if (!list[idx]) return;
+      if (sundayPlaying) { sundayPlaying = false; renderSundayPlayer(); }
+      focusIdx = idx;
+      const v = list[idx];
+      document.getElementById("focusCode").textContent = String(idx + 1).padStart(2, "0") + " / " + String(list.length).padStart(2, "0");
+      document.getElementById("focusTitle").textContent = v.title;
+      document.getElementById("focusDate").textContent = formatVideoDate(v);
+      const fd = document.getElementById("focusDesc");
+      if (v.desc) { fd.textContent = v.desc; fd.classList.add("show"); }
+      else { fd.textContent = ""; fd.classList.remove("show"); }
+      const ytLink = document.getElementById("focusYtLink");
+      if (ytLink) ytLink.href = "https://www.youtube.com/watch?v=" + v.id;
+      const host = document.getElementById("focusPlayer");
+      host.innerHTML = '<div class="vposter"><img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt=""/><span class="vpill m">' + esc(t("loading")) + '</span></div>';
+      host.appendChild(makeIframe(v.id, v.title));
+      document.getElementById("focusOverlay").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function stepFocus(delta) { const list = filteredVideos(); if (list.length) openFocus((focusIdx + delta + list.length) % list.length); }
+    function closeFocus() { document.getElementById("focusOverlay").classList.remove("open"); document.getElementById("focusPlayer").innerHTML = ""; document.body.style.overflow = ""; }
+
+    // --- 100% ON-SITE STRIPE (EXPRESS CHECKOUT + PAYMENT ELEMENT) + MOCK APPLE PAY / GOOGLE PAY POP-UP + ZELLE ---
+    let showGiveConfig = false;
+    let stripeClient = null;
+    let stripeElements = null;
+    let stripeJsPromise = null;
+
+    function getGivingConfig() {
+      const serverCfg = (window.EEECA_CONFIG && typeof window.EEECA_CONFIG === "object") ? window.EEECA_CONFIG : {};
+      let localCfg = {};
+      try {
+        const raw = localStorage.getItem("eeeca_giving_override");
+        if (raw) localCfg = JSON.parse(raw) || {};
+      } catch (_) {}
+      const rawPk = String(localCfg.stripePublishableKey || serverCfg.stripePublishableKey || "").trim();
+      const stripePublishableKey = rawPk.startsWith("pk_") ? rawPk : "";
+      const stripeReady = Boolean(stripePublishableKey);
+      const stripeHasSecret = Boolean(serverCfg.stripeHasSecret);
+      const stripeMode = stripeReady ? (stripePublishableKey.startsWith("pk_live_") ? "live" : "test") : "mock";
+      const zelleEmail = (localCfg.zelleEmail || serverCfg.zelleEmail || "info@eeeca.org").trim();
+      const zelleQrUrl = (localCfg.zelleQrUrl || serverCfg.zelleQrUrl || "").trim();
+      return { stripeReady, stripeHasSecret, stripeMode, stripePublishableKey, zelleEmail, zelleQrUrl, hasLocalOverride: Boolean(localCfg.zelleEmail || localCfg.stripePublishableKey) };
+    }
+
+    function ensureStripeJs() {
+      if (window.Stripe) return Promise.resolve(window.Stripe);
+      if (stripeJsPromise) return stripeJsPromise;
+      stripeJsPromise = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "https://js.stripe.com/v3/";
+        s.async = true;
+        s.onload = () => resolve(window.Stripe);
+        s.onerror = () => reject(new Error("Stripe.js failed to load"));
+        document.head.appendChild(s);
+      });
+      return stripeJsPromise;
+    }
+
+    function saveGiveConfig(e) {
+      e.preventDefault();
+      const pkInput = (document.getElementById("cfgStripePk")?.value || "").trim();
+      const errEl = document.getElementById("cfgErr");
+      if (pkInput && !pkInput.startsWith("pk_")) {
+        if (errEl) errEl.textContent = "Only paste a PUBLIC Publishable Key starting with pk_test_ or pk_live_ (never a secret sk_ key).";
+        return;
+      }
+      const zelleVal = (document.getElementById("cfgZelleEmail").value || "").trim();
+      try { localStorage.setItem("eeeca_giving_override", JSON.stringify({ stripePublishableKey: pkInput, zelleEmail: zelleVal })); } catch (_) {}
+      showGiveConfig = false;
+      renderGiveModal();
+    }
+    function resetGiveConfig() {
+      try { localStorage.removeItem("eeeca_giving_override"); } catch (_) {}
+      showGiveConfig = false;
+      renderGiveModal();
+    }
+    function toggleGiveConfig() {
+      showGiveConfig = !showGiveConfig;
+      renderGiveModal();
+    }
+
+    function openGiveModal() { closeDrawer(); renderGiveModal(); document.getElementById("giveOverlay").classList.add("open"); document.body.style.overflow = "hidden"; }
+    function closeGiveModal() { closeWalletSheet(); document.getElementById("giveOverlay").classList.remove("open"); document.body.style.overflow = ""; }
+
+    function getStripeAppearance() {
+      const isDark = document.documentElement.classList.contains("dark");
+      return {
+        theme: isDark ? "night" : "flat",
+        variables: {
+          colorPrimary: isDark ? "#F3F3EF" : "#0A0A0A",
+          colorBackground: isDark ? "#121211" : "#FFFFFF",
+          colorText: isDark ? "#F3F3EF" : "#0A0A0A",
+          borderRadius: "0px",
+          fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif'
+        }
+      };
+    }
+
+    function syncStripeTheme() {
+      if (stripeElements && document.getElementById("stripePaymentEl")) {
+        try { stripeElements.update({ appearance: getStripeAppearance() }); } catch (_) {}
+      }
+    }
+
+    function syncGiveButtonsUI() {
+      const fl = t("funds");
+      document.querySelectorAll("[data-gfund]").forEach(b => {
+        const on = b.dataset.gfund === give.fund;
+        b.className = "m " + (on ? "btn" : "btn-ghost");
+      });
+      document.querySelectorAll("[data-gfreq]").forEach(b => {
+        const on = b.dataset.gfreq === give.freq;
+        b.className = "m " + (on ? "btn" : "btn-ghost");
+      });
+      document.querySelectorAll("[data-gamt]").forEach(b => {
+        const on = Number(b.dataset.gamt) === Number(give.amt);
+        b.className = "m " + (on ? "btn" : "btn-ghost");
+      });
+      const inp = document.getElementById("giveCustomAmt");
+      if (inp && document.activeElement !== inp) inp.value = give.amt;
+      const amtEl = document.getElementById("payBtnAmt");
+      if (amtEl) amtEl.textContent = "$" + give.amt + (give.freq === "MONTHLY" ? "/MO" : "");
+      const fundEl = document.getElementById("payBtnFund");
+      if (fundEl) fundEl.textContent = fl[give.fund] || give.fund;
+    }
+
+    function syncStripeElementsOptions() {
+      if (stripeElements && document.getElementById("stripePaymentEl") && give.amt >= 1) {
+        try {
+          stripeElements.update({
+            amount: Math.max(100, Math.round(give.amt * 100)),
+            mode: give.freq === "MONTHLY" ? "subscription" : "payment"
+          });
+        } catch (_) {}
+      }
+    }
+
+    function setGiveFund(f) {
+      give.fund = f;
+      syncGiveButtonsUI();
+    }
+
+    function setGiveFreq(fr) {
+      give.freq = fr;
+      syncGiveButtonsUI();
+      syncStripeElementsOptions();
+    }
+
+    function setGivePreset(a) {
+      give.amt = a;
+      syncGiveButtonsUI();
+      syncStripeElementsOptions();
+    }
+
+    function setGiveAmount(val) {
+      give.amt = Math.max(1, Number(val) || 0);
+      syncGiveButtonsUI();
+      syncStripeElementsOptions();
+    }
+
+    function formatCardInput(el) {
+      const digits = el.value.replace(/\D/g, "").slice(0, 16);
+      el.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+    }
+    function formatExpInput(el) {
+      const digits = el.value.replace(/\D/g, "").slice(0, 4);
+      el.value = digits.length > 2 ? digits.slice(0, 2) + " / " + digits.slice(2) : digits;
+    }
+
+    function openWalletSheet(walletName) {
+      const amt = Math.max(1, Number(give.amt) || 50);
+      const fl = t("funds"), frl = t("freqs");
+      const isApple = walletName === "Apple Pay";
+      const sheet = document.getElementById("walletSheet");
+      sheet.classList.toggle("light-sheet", !isApple);
+      const faceIdIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3H5a2 2 0 0 0-2 2v2m14-4h2a2 2 0 0 1 2 2v2M7 21H5a2 2 0 0 1-2-2v-2m14 4h2a2 2 0 0 0 2-2v-2"/><path d="M9 9v1m6-1v1m-3 0v3h-1m-2 3c1.5 1.3 4.5 1.3 6 0"/></svg>';
+      sheet.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
+          '<span style="font-size:20px;font-weight:600;letter-spacing:-0.02em;">' + (isApple ? " Pay" : "G Pay") + '</span>' +
+          '<span class="wallet-badge m">' + esc(t("wallet_mock_badge")) + '</span>' +
+        '</div>' +
+        '<div class="wallet-row"><span style="opacity:0.65;">' + esc(t("wallet_pay_to")) + '</span><span style="font-weight:500;">EEECA · Atlanta</span></div>' +
+        '<div class="wallet-row"><span style="opacity:0.65;">' + esc(t("wallet_fund")) + '</span><span>' + esc(fl[give.fund]) + ' · ' + esc(frl[give.freq]) + '</span></div>' +
+        '<div class="wallet-row"><span style="opacity:0.65;">' + esc(t("wallet_card")) + '</span><span>Visa •••• 4242</span></div>' +
+        '<div class="wallet-row" style="border-bottom:0;padding-top:16px;"><span style="opacity:0.65;">' + esc(t("wallet_total")) + '</span><span style="font-size:22px;font-weight:600;">$' + amt.toFixed(2) + '</span></div>' +
+        '<button type="button" onclick="confirmMockWallet(\'' + walletName + '\')" class="wallet-btn-primary">' + (isApple ? faceIdIcon + ' ' + esc(t("wallet_confirm_apple")) : esc(t("wallet_confirm_google"))) + '</button>' +
+        '<button type="button" onclick="closeWalletSheet()" style="width:100%;padding:14px 0 4px;opacity:0.68;font-size:15px;">' + esc(t("wallet_cancel")) + '</button>';
+      document.getElementById("walletScrim").classList.add("open");
+      sheet.classList.add("open");
+    }
+
+    function closeWalletSheet() {
+      const scrim = document.getElementById("walletScrim");
+      const sheet = document.getElementById("walletSheet");
+      if (scrim) scrim.classList.remove("open");
+      if (sheet) sheet.classList.remove("open");
+    }
+
+    function confirmMockWallet(method) {
+      closeWalletSheet();
+      showGiveReceipt(method, "EEECA-MOCK-" + Math.random().toString(36).slice(2, 8).toUpperCase(), true);
+    }
+
+    function submitMockCard(e) {
+      e.preventDefault();
+      showGiveReceipt("Card", "EEECA-MOCK-" + Math.random().toString(36).slice(2, 8).toUpperCase(), true);
+    }
+
+    function showGiveReceipt(method, refId, isMock, overrideAmt) {
+      const fl = t("funds"), frl = t("freqs");
+      const amt = Math.max(1, Number(overrideAmt || give.amt) || 50);
+      document.getElementById("giveShell").innerHTML =
+        '<div style="grid-column:1/-1;max-width:520px;margin:32px auto;text-align:center;display:flex;flex-direction:column;gap:18px;">' +
+          '<span class="m muted">' + esc(isMock ? t("receipt_mock_hdr") : t("receipt_hdr")) + '</span>' +
+          '<div style="font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:500;">$' + amt.toFixed(2) + (give.freq === "MONTHLY" ? '<span class="m muted" style="margin-left:6px;">/MO</span>' : '') + '</div>' +
+          '<div class="m">' + esc(fl[give.fund]) + ' · ' + esc(frl[give.freq]) + ' · ' + esc(method) + '</div>' +
+          '<div class="m muted" style="padding:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">REF · ' + esc(refId) + '</div>' +
+          '<div class="g2">' +
+            '<button type="button" onclick="renderGiveModal()" class="btn-ghost m">' + esc(t("give_again")) + '</button>' +
+            '<button type="button" onclick="closeGiveModal()" class="btn m">' + esc(t("done")) + '</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function formatExpressMethod(ev) {
+      const map = { apple_pay: "Apple Pay", google_pay: "Google Pay", link: "Stripe Link", paypal: "PayPal", amazon_pay: "Amazon Pay" };
+      return (ev && ev.expressPaymentType && map[ev.expressPaymentType]) || "Express Wallet";
+    }
+
+    async function runStripeConfirm(errEl, submitBtn, methodLabel, confirmEvent) {
+      if (!stripeClient || !stripeElements) return;
+      const cfg = getGivingConfig();
+      const label = confirmEvent ? formatExpressMethod(confirmEvent) : (methodLabel || "Card");
+      const emailInput = (document.getElementById("giveEmailInput")?.value || "").trim();
+      const donorEmail = (confirmEvent && confirmEvent.billingDetails && confirmEvent.billingDetails.email) || emailInput;
+      if (errEl) errEl.textContent = "";
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.dataset.prev = submitBtn.innerHTML; submitBtn.textContent = t("processing"); }
+      try {
+        const { error: submitError } = await stripeElements.submit();
+        if (submitError) throw new Error(submitError.message);
+        if (!cfg.stripeHasSecret) {
+          if (confirmEvent && confirmEvent.paymentFailed) confirmEvent.paymentFailed({ reason: "fail" });
+          showGiveReceipt(label, "STRIPE-TEST-WALLET-PREVIEW", true);
+          return;
+        }
+        const res = await fetch("/api/create-payment-intent", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            amount: Math.max(1, Number(give.amt) || 50),
+            fund: give.fund,
+            freq: give.freq,
+            email: donorEmail
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.clientSecret) throw new Error(data.error || "Unable to start payment.");
+        const { error, paymentIntent } = await stripeClient.confirmPayment({
+          elements: stripeElements,
+          clientSecret: data.clientSecret,
+          confirmParams: { return_url: location.origin + "/#sunday" },
+          redirect: "if_required"
+        });
+        if (error) throw new Error(error.message);
+        const ref = data.type === "subscription" ? data.id : ((paymentIntent && paymentIntent.id) || data.id);
+        showGiveReceipt(label, ref, !data.livemode);
+      } catch (err) {
+        if (confirmEvent && confirmEvent.paymentFailed) confirmEvent.paymentFailed({ reason: "fail" });
+        if (errEl) errEl.textContent = err.message || "Payment could not be completed.";
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = submitBtn.dataset.prev || esc(t("pay_now")); }
+      }
+    }
+
+    async function mountStripeElements(cfg) {
+      const expressHost = document.getElementById("stripeExpressEl");
+      const payHost = document.getElementById("stripePaymentEl");
+      const dividerEl = document.getElementById("stripeOrDivider");
+      const errEl = document.getElementById("stripeErr");
+      if (!expressHost || !payHost) return;
+      try {
+        const StripeFn = await ensureStripeJs();
+        stripeClient = StripeFn(cfg.stripePublishableKey);
+        stripeElements = stripeClient.elements({
+          mode: give.freq === "MONTHLY" ? "subscription" : "payment",
+          amount: Math.max(100, Math.round((Number(give.amt) || 50) * 100)),
+          currency: "usd",
+          appearance: getStripeAppearance()
+        });
+        const expressEl = stripeElements.create("expressCheckout", {
+          buttonType: { applePay: "donate", googlePay: "donate" },
+          paymentMethods: { applePay: "always", googlePay: "always", link: "auto" }
+        });
+        expressEl.on("ready", ev => {
+          const avail = ev && ev.availablePaymentMethods;
+          const anyWallet = Boolean(avail && (avail.applePay || avail.googlePay || avail.link));
+          if (dividerEl) dividerEl.style.display = anyWallet ? "flex" : "none";
+        });
+        expressEl.on("click", ({ resolve }) => {
+          const cents = Math.max(100, Math.round((Number(give.amt) || 50) * 100));
+          resolve({
+            emailRequired: true,
+            lineItems: [{
+              name: "EEECA Atlanta — " + give.fund + (give.freq === "MONTHLY" ? " (Monthly)" : ""),
+              amount: cents
+            }]
+          });
+        });
+        expressEl.on("confirm", ev => runStripeConfirm(errEl, document.getElementById("stripePayBtn"), "Express Wallet", ev));
+        expressEl.mount(expressHost);
+
+        const paymentEl = stripeElements.create("payment", { layout: "tabs" });
+        paymentEl.mount(payHost);
+      } catch (err) {
+        if (errEl) errEl.textContent = err.message || "Unable to load Stripe checkout.";
+      }
+    }
+
+    function renderGiveModal() {
+      const cfg = getGivingConfig();
+      const fk = ["TITHE", "OFFERING", "MISSIONS", "BUILDING"], frk = ["ONE-TIME", "MONTHLY"], amts = [25, 50, 100, 250];
+      const fl = t("funds"), frl = t("freqs"), steps = t("zelle_steps");
+      const modeLbl = document.getElementById("giveModeLabel");
+      if (modeLbl) modeLbl.textContent = cfg.stripeMode === "live" ? "STRIPE & ZELLE" : (cfg.stripeMode === "test" ? (cfg.stripeHasSecret ? "STRIPE TEST (LIVE API) & ZELLE" : "STRIPE TEST (WALLET) & ZELLE") : "STRIPE (MOCK) & ZELLE");
+
+      const qrSvg = '<svg width="128" height="128" viewBox="0 0 21 21" fill="currentColor" aria-hidden="true">' +
+        '<path d="M0 0h7v7H0V0zm1 1v5h5V1H1zm1 1h3v3H2V2zM14 0h7v7h-7V0zm1 1v5h5V1h-5zm1 1h3v3h-3V2zM0 14h7v7H0v-7zm1 1v5h5v-5H1zm1 1h3v3H2v-3z"/>' +
+        '<rect x="9" y="1" width="1" height="2"/><rect x="11" y="2" width="1" height="3"/><rect x="9" y="5" width="3" height="1"/>' +
+        '<rect x="1" y="9" width="2" height="1"/><rect x="5" y="9" width="2" height="2"/><rect x="9" y="9" width="3" height="3"/>' +
+        '<rect x="14" y="9" width="2" height="1"/><rect x="18" y="9" width="3" height="2"/><rect x="9" y="14" width="2" height="2"/>' +
+        '<rect x="13" y="14" width="2" height="1"/><rect x="16" y="13" width="2" height="3"/><rect x="19" y="14" width="2" height="2"/>' +
+        '<rect x="10" y="18" width="3" height="2"/><rect x="15" y="18" width="2" height="3"/><rect x="18" y="18" width="3" height="3"/>' +
+        '</svg>';
+
+      const selectorBlock =
+        '<div class="g2">' + fk.map(f => '<button type="button" data-gfund="' + f + '" onclick="setGiveFund(\'' + f + '\')" class="m ' + (give.fund === f ? "btn" : "btn-ghost") + '">' + esc(fl[f]) + '</button>').join("") + '</div>' +
+        '<div class="g2">' + frk.map(fr => '<button type="button" data-gfreq="' + fr + '" onclick="setGiveFreq(\'' + fr + '\')" class="m ' + (give.freq === fr ? "btn" : "btn-ghost") + '">' + esc(frl[fr]) + '</button>').join("") + '</div>' +
+        '<div class="g4">' + amts.map(a => '<button type="button" data-gamt="' + a + '" onclick="setGivePreset(' + a + ')" class="m ' + (give.amt === a ? "btn" : "btn-ghost") + '" style="padding:10px 6px;">$' + a + '</button>').join("") + '</div>' +
+        '<input id="giveCustomAmt" type="number" min="1" max="50000" value="' + give.amt + '" oninput="setGiveAmount(this.value)" class="y-input" aria-label="Custom Amount USD"/>';
+
+      let leftCol = "";
+      if (showGiveConfig) {
+        leftCol =
+          '<div class="give-col">' +
+            '<form class="config-box" onsubmit="saveGiveConfig(event)">' +
+              '<span class="m">' + esc(t("cfg_hdr")) + '</span>' +
+              '<p class="muted" style="margin:0;font-size:var(--fs-sm);">Paste your public Stripe Publishable Key (<code>pk_test_...</code>) for Express Checkout &amp; Apple Wallet. Secret keys (<code>sk_test_...</code>) belong ONLY in Cloudflare Worker Secrets (never in browser storage).</p>' +
+              '<div class="m muted" style="line-height:1.8;">' +
+                'PUBLISHABLE KEY: ' + (cfg.stripeReady ? 'CONNECTED ✓ (' + esc(cfg.stripeMode.toUpperCase()) + ')' : 'NOT SET') + '<br/>' +
+                'SERVER SECRET (CLOUDFLARE): ' + (cfg.stripeHasSecret ? 'CONNECTED ✓' : 'NOT SET') + '<br/>' +
+                'APPLE PAY DOMAIN: READY ✓' +
+              '</div>' +
+              '<div><label class="m muted y-label">STRIPE PUBLISHABLE KEY (pk_test_...)</label><input id="cfgStripePk" type="text" value="' + esc(cfg.stripePublishableKey) + '" placeholder="pk_test_..." class="y-input"/></div>' +
+              '<div><label class="m muted y-label">' + esc(t("zelle_email_lbl")) + '</label><input id="cfgZelleEmail" type="text" value="' + esc(cfg.zelleEmail) + '" placeholder="info@eeeca.org" class="y-input"/></div>' +
+              '<div id="cfgErr" style="color:#DC2626;font-size:var(--fs-sm);"></div>' +
+              '<div class="g2">' +
+                '<button type="submit" class="btn m">' + esc(t("cfg_save")) + '</button>' +
+                (cfg.hasLocalOverride ? '<button type="button" onclick="resetGiveConfig()" class="btn-ghost m">' + esc(t("cfg_reset")) + '</button>' : '<button type="button" onclick="toggleGiveConfig()" class="btn-ghost m">' + esc(t("close_x")) + '</button>') +
+              '</div>' +
+            '</form>' +
+          '</div>';
+      } else if (cfg.stripeReady) {
+        leftCol =
+          '<div class="give-col">' +
+            '<div><span class="m muted">' + esc(t("give_online_hdr")) + '</span><p class="muted" style="margin:6px 0 0;">' + esc(t("give_sub")) + '</p></div>' +
+            selectorBlock +
+            '<div id="stripeExpressEl"></div>' +
+            '<div id="stripeOrDivider" class="divider-row m">' + esc(t("or_card")) + '</div>' +
+            '<input id="giveEmailInput" type="email" autocomplete="email" placeholder="' + (lang === "am" ? "ኢሜይል ለደረሰኝ (አማራጭ)" : "Email for receipt (optional)") + '" class="y-input" aria-label="Email for receipt"/>' +
+            '<div id="stripePaymentEl"></div>' +
+            '<div id="stripeErr" style="color:#DC2626;font-size:var(--fs-sm);"></div>' +
+            '<button type="button" id="stripePayBtn" onclick="runStripeConfirm(document.getElementById(\'stripeErr\'), this, \'Card\')" class="btn m full">' + esc(t("pay_now")) + ' <span id="payBtnAmt">$' + give.amt + (give.freq === "MONTHLY" ? "/MO" : "") + '</span> · <span id="payBtnFund">' + esc(fl[give.fund]) + '</span></button>' +
+            '<p class="muted" style="margin:0;font-size:var(--fs-sm);">' + esc(cfg.stripeMode === "live" ? t("live_note") : t("test_note")) + '</p>' +
+          '</div>';
+      } else {
+        leftCol =
+          '<div class="give-col">' +
+            '<div><span class="m muted">' + esc(t("give_online_hdr")) + '</span><p class="muted" style="margin:6px 0 0;">' + esc(t("give_sub")) + '</p></div>' +
+            selectorBlock +
+            '<div class="pay-express">' +
+              '<button type="button" onclick="openWalletSheet(\'Apple Pay\')" class="apple-pay-btn"> Pay</button>' +
+              '<button type="button" onclick="openWalletSheet(\'Google Pay\')" class="google-pay-btn">G Pay</button>' +
+            '</div>' +
+            '<div class="divider-row m">' + esc(t("or_card")) + '</div>' +
+            '<form onsubmit="submitMockCard(event)" style="display:flex;flex-direction:column;gap:12px;">' +
+              '<input type="text" inputmode="numeric" maxlength="19" oninput="formatCardInput(this)" placeholder="' + esc(t("card_num")) + ' (4242 ...)" required class="y-input"/>' +
+              '<div class="g2"><input type="text" inputmode="numeric" maxlength="7" oninput="formatExpInput(this)" placeholder="' + esc(t("card_exp")) + '" required class="y-input"/><input type="text" inputmode="numeric" maxlength="4" placeholder="' + esc(t("card_cvc")) + '" required class="y-input"/></div>' +
+              '<button type="submit" class="btn m full">' + esc(t("pay_now")) + ' <span id="payBtnAmt">$' + give.amt + (give.freq === "MONTHLY" ? "/MO" : "") + '</span> · <span id="payBtnFund">' + esc(fl[give.fund]) + '</span></button>' +
+            '</form>' +
+            '<p class="muted" style="margin:0;font-size:var(--fs-sm);">' + esc(t("mock_note")) + ' <button type="button" onclick="toggleGiveConfig()" class="m u-link" style="margin-left:6px;">CONNECT pk_test_ →</button></p>' +
+          '</div>';
+      }
+
+      const zelleQrInner = cfg.zelleQrUrl
+        ? '<img src="' + esc(cfg.zelleQrUrl) + '" alt="EEECA Zelle QR Code"/>'
+        : qrSvg + '<span class="m" style="font-size:11px;letter-spacing:0.06em;">' + esc(t("zelle_qr_note")) + '</span>';
+
+      document.getElementById("giveShell").innerHTML =
+        leftCol +
+        '<div class="zelle-box">' +
+          '<span class="m">' + esc(t("zelle_hdr")) + '</span>' +
+          '<p class="muted" style="margin:0;font-size:var(--fs-sm);">' + esc(t("zelle_sub")) + '</p>' +
+          '<div class="zelle-qr-frame">' + zelleQrInner + '</div>' +
+          '<div style="width:100%;text-align:left;display:flex;flex-direction:column;gap:8px;padding-top:8px;border-top:1px solid var(--line);font-size:var(--fs-sm);">' + steps.map(s => '<div>' + esc(s) + '</div>').join("") + '</div>' +
+          '<div style="width:100%;padding:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">' + esc(cfg.zelleEmail) + '</div>' +
+          '<button type="button" onclick="copyZelle(this)" class="btn-ghost m full">' + esc(t("zelle_copy")) + '</button>' +
+        '</div>';
+
+      if (!showGiveConfig && cfg.stripeReady) {
+        mountStripeElements(cfg);
+      }
+    }
+    function copyZelle(btn) {
+      const cfg = getGivingConfig();
+      if (navigator.clipboard) navigator.clipboard.writeText(cfg.zelleEmail).catch(() => {});
+      btn.textContent = t("zelle_copied");
+      setTimeout(() => { btn.textContent = t("zelle_copy"); }, 2000);
+    }
+
+    // --- PAGE 03: CHURCH (SIMPLE + / −, NO OPEN/CLOSE BOXES) ---
+    function setChurchTab(tab) { churchTab = tab; document.querySelectorAll("[data-ct]").forEach(b => b.classList.toggle("active", b.dataset.ct === tab)); renderChurch(); }
+    function renderChurch() {
+      const el = document.getElementById("churchContent");
+      if (churchTab === "about") {
+        el.innerHTML = '<div class="crest-block"><img src="./logo.png" alt="EEECA Emblem" class="eeeca-logo crest-logo" width="69" height="78"/><div style="font-size:clamp(1rem,1.7vw,1.2rem);">' + t("crest_verse") + '</div><span class="m muted">' + t("crest_ref") + '</span></div>' +
+          '<div class="statement-grid"><div><span class="m muted">' + t("mission") + '</span><p class="statement-txt">' + t("mission_txt") + '</p></div><div><span class="m muted">' + t("vision") + '</span><p class="statement-txt">' + t("vision_txt") + '</p></div></div><div class="m muted" style="margin-bottom:14px;">' + t("beliefs_hdr") + '</div>' +
+          BELIEFS.map(b => {
+            const open = openBelief === b.n;
+            return '<div class="row-item"><button type="button" class="row-btn" onclick="openBelief=openBelief===\'' + b.n + '\'?null:\'' + b.n + '\';renderChurch()"><span><span class="m muted" style="margin-right:14px;">' + b.n + '</span><span>' + (lang === "am" ? b.am : b.en) + '</span></span><span class="m muted">' + (open ? "−" : "+") + '</span></button>' + (open ? '<p class="muted" style="margin:12px 0 4px 34px;line-height:1.65;">' + (lang === "am" ? b.bam : b.b) + '</p>' : '') + '</div>';
+          }).join("");
+      } else if (churchTab === "serve") {
+        el.innerHTML = MINISTRIES.map(m => '<div class="serve-row" onclick="openDrawer(\'serve\', \'' + m.en.replace(/'/g, "\\'") + '\')"><div><span class="m muted" style="margin-right:12px;">' + m.n + '</span><span>' + (lang === "am" ? m.am : m.en) + '</span></div><div class="muted">' + (lang === "am" ? m.dam : m.d) + '</div><div style="display:flex;justify-content:space-between;gap:12px;"><span class="m muted">' + (lang === "am" ? m.vam : m.v) + '</span><span class="m u-link">' + t("join") + '</span></div></div>').join("");
+      } else if (churchTab === "faq") {
+        el.innerHTML = FAQS.map((f, i) => {
+          const open = openFaq === i;
+          return '<div class="row-item"><button type="button" class="row-btn" onclick="openFaq=openFaq===' + i + '?-1:' + i + ';renderChurch()"><span>' + (lang === "am" ? f.qam : f.q) + '</span><span class="m muted">' + (open ? "−" : "+") + '</span></button>' + (open ? '<p class="muted" style="margin:12px 0 4px;line-height:1.65;">' + (lang === "am" ? f.aam : f.a) + '</p>' : '') + '</div>';
+        }).join("");
+      } else {
+        el.innerHTML = '<div class="contact-grid"><div style="display:flex;flex-direction:column;gap:22px;"><div><div class="m muted">' + t("addr_lbl") + '</div><div style="margin-top:6px;">4528 Rockbridge Rd SW<br/>Stone Mountain, GA 30083</div></div><div><div class="m muted">' + t("time_lbl") + '</div><div style="margin-top:6px;">' + t("time_val") + '</div></div><div><div class="m muted">' + t("youth_lbl") + '</div><div style="margin-top:6px;">' + t("youth_val") + '</div></div><div><div class="m muted">EMAIL</div><div style="margin-top:6px;">info@eeeca.org · contact@eeeca.org</div></div></div><div style="display:flex;flex-direction:column;gap:10px;justify-content:center;"><a href="https://www.google.com/maps/search/?api=1&query=4528+Rockbridge+Rd+SW,+Stone+Mountain,+GA+30083" target="_blank" rel="noopener noreferrer" class="btn m full">' + t("open_maps") + '</a><a href="mailto:info@eeeca.org" class="btn-ghost m full">' + t("email_church") + '</a><button type="button" onclick="openDrawer(\'prayer\')" class="btn-ghost m full">' + t("prayer_hdr") + '</button><button type="button" onclick="openGiveModal()" class="btn-ghost m full">' + t("give_hdr") + '</button></div></div>';
+      }
+    }
+
+    function openDrawer(type, preset) {
+      closeGiveModal();
+      drawerType = type; drawerPreset = preset || "";
+      const hdr = document.getElementById("drawerTitle"), body = document.getElementById("drawerBody");
+      if (type === "visit") {
+        hdr.textContent = t("visit_hdr");
+        body.innerHTML = '<div style="display:flex;flex-direction:column;gap:20px;"><div><div class="m muted">' + t("addr_lbl") + '</div><div style="margin-top:6px;">4528 Rockbridge Rd SW<br/>Stone Mountain, GA 30083</div></div><div><div class="m muted">' + t("time_lbl") + '</div><div style="margin-top:6px;">' + t("time_val") + '</div></div><div><div class="m muted">' + t("youth_lbl") + '</div><div style="margin-top:6px;">' + t("youth_val") + '</div></div><a href="https://www.google.com/maps/search/?api=1&query=4528+Rockbridge+Rd+SW,+Stone+Mountain,+GA+30083" target="_blank" rel="noopener noreferrer" class="btn m full">' + t("open_maps") + '</a><a href="mailto:info@eeeca.org" class="btn-ghost m full">' + t("email_church") + '</a></div>';
+      } else if (type === "serve") {
+        hdr.textContent = t("serve_hdr");
+        const opts = MINISTRIES.map(m => '<option value="' + m.en + '"' + (preset === m.en ? ' selected' : '') + '>' + (lang === "am" ? m.am : m.en) + '</option>').join("");
+        body.innerHTML = '<form onsubmit="finishForm(event, t(\'serve_ok\'))" style="display:flex;flex-direction:column;gap:18px;"><div><label class="m muted y-label">' + t("lbl_name") + '</label><input required class="y-input"/></div><div><label class="m muted y-label">' + t("lbl_phone") + '</label><input type="tel" required class="y-input"/></div><div><label class="m muted y-label">' + t("lbl_ministry") + '</label><select class="y-input" style="background:var(--bg);">' + opts + '</select></div><button type="submit" class="btn m full">' + t("submit_serve") + '</button></form>';
+      } else if (type === "prayer") {
+        hdr.textContent = t("prayer_hdr");
+        body.innerHTML = '<form onsubmit="finishForm(event, t(\'prayer_ok\'))" style="display:flex;flex-direction:column;gap:18px;"><div><label class="m muted y-label">' + t("lbl_name") + ' ' + t("opt_hint") + '</label><input class="y-input"/></div><div><label class="m muted y-label">' + t("lbl_phone") + ' ' + t("opt_hint") + '</label><input type="tel" class="y-input"/></div><div><label class="m muted y-label">' + t("lbl_prayer") + '</label><textarea rows="4" required class="y-input" style="resize:vertical;"></textarea></div><button type="submit" class="btn m full">' + t("send_prayer") + '</button></form>';
+      }
+      document.getElementById("scrim").classList.add("open");
+      document.getElementById("drawer").classList.add("open");
+    }
+    function finishForm(e, msg) { e.preventDefault(); document.getElementById("drawerBody").innerHTML = '<div style="padding:28px 0;display:flex;flex-direction:column;gap:16px;"><span class="m muted">' + t("thanks") + '</span><p style="margin:0;">' + msg + '</p><button type="button" onclick="closeDrawer()" class="btn m full">' + t("done") + '</button></div>'; }
+    function closeDrawer() { drawerType = null; document.getElementById("scrim").classList.remove("open"); document.getElementById("drawer").classList.remove("open"); }
+
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { closeDrawer(); closeFocus(); closeGiveModal(); } });
+    window.addEventListener("hashchange", () => { const h = location.hash.replace("#", ""); if (h) goPage(h, true); });
+
+    applyTextSize();
+    setLang(lang);
+    tick();
+    setInterval(tick, 1000);
+    syncLiveYouTube();
+    const initHash = location.hash.replace("#", "");
+    if (["sunday", "watch", "church"].includes(initHash)) goPage(initHash, true);
+    try {
+      const sp = new URLSearchParams(location.search);
+      const piId = sp.get("payment_intent");
+      const rStat = sp.get("redirect_status");
+      if (piId && rStat === "succeeded") {
+        const cfg = getGivingConfig();
+        openGiveModal();
+        showGiveReceipt("Stripe", piId, cfg.stripeMode !== "live");
+        history.replaceState(null, "", location.pathname + (location.hash || "#sunday"));
+      }
+    } catch (_) {}
+  </script>
+</body>
+</html>

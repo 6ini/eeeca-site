@@ -1,0 +1,18 @@
+{
+  "name": "eeeca",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-28",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "rules": [
+    {
+      "type": "Text",
+      "globs": ["**/*.html", "**/*.b64"],
+      "fallthrough": true
+    }
+  ]
+}

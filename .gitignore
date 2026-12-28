@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+.wrangler/
+.dev.vars
+logo-orig.png
+logo-opt.png
+logo.webp
+apple-developer-merchantid-domain-association
