@@ -20,6 +20,14 @@ A minimal, high-accessibility web redesign for **Ebenezer Ethiopian Evangelical 
 | `logo.png` / `logo.b64` | Official EEECA emblem served with immutable cache headers |
 | `wrangler.jsonc` | Cloudflare Workers deployment configuration with observability enabled |
 
+## Architecture & Page Wireframes
+
+Open and edit interactively in **[draw.io](https://app.diagrams.net/?splash=0#Uhttps%3A%2F%2Fraw.githubusercontent.com%2F6ini%2Feeeca-site%2Fmain%2Fdocs%2Feeeca-website-pitch.drawio)** (source: [`docs/eeeca-website-pitch.drawio`](docs/eeeca-website-pitch.drawio)):
+
+![EEECA Website Architecture & Pitch](docs/eeeca-pitch-overview.png)
+
+![EEECA Page-by-Page Visual Screens](docs/eeeca-pitch-screens.png)
+
 ## Open Offline on MacBook
 
 Double-click `index.html` to open directly in Safari or Chrome — no build step or server required. Edit `index.html` in any editor and refresh the browser to see updates immediately.
